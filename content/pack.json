@@ -1,0 +1,64 @@
+{
+  "en": {
+    "general": {
+      "free": [
+        { "type": "scripture", "text": "Create in me a clean heart, O God, and renew a right spirit within me.", "ref": "Psalm 51:10" },
+        { "type": "scripture", "text": "God is faithful. With the temptation he will also make a way to escape, that you may be able to bear it.", "ref": "1 Corinthians 10:13" },
+        { "type": "scripture", "text": "The Lord is my shepherd; I shall not want.", "ref": "Psalm 23:1" },
+        { "type": "scripture", "text": "Blessed are the pure in heart, for they shall see God.", "ref": "Matthew 5:8" },
+        { "type": "scripture", "text": "Watch and pray, that you enter not into temptation. The spirit indeed is willing, but the flesh is weak.", "ref": "Matthew 26:41" },
+        { "type": "scripture", "text": "I can do all things through Christ who strengthens me.", "ref": "Philippians 4:13" },
+        { "type": "prayer", "text": "Lord, in this moment, be my strength. I choose the life I promised.", "ref": "A short prayer" },
+        { "type": "prayer", "text": "Father, you see me and you love me. Help me walk through this one minute with you.", "ref": "A short prayer" },
+        { "type": "prayer", "text": "Jesus, stand with me here. I would rather have you than this.", "ref": "A short prayer" },
+        { "type": "prayer", "text": "Holy Spirit, breathe in me. Let this urge pass like a wave that rises and falls.", "ref": "A short prayer" },
+        { "type": "examen", "text": "What are you really longing for right now? Name it honestly before God.", "ref": "A moment of reflection" },
+        { "type": "examen", "text": "Picture yourself one hour from now. Which choice will you be glad you made?", "ref": "A moment of reflection" }
+      ],
+      "plus": [
+        { "type": "scripture", "text": "Greater is he that is in you than he that is in the world.", "ref": "1 John 4:4" },
+        { "type": "scripture", "text": "Submit yourselves therefore to God. Resist the devil, and he will flee from you.", "ref": "James 4:7" },
+        { "type": "scripture", "text": "Your word have I hidden in my heart, that I might not sin against you.", "ref": "Psalm 119:11" },
+        { "type": "scripture", "text": "Whatever things are true, whatever things are pure, whatever things are lovely: think on these things.", "ref": "Philippians 4:8" },
+        { "type": "scripture", "text": "Flee youthful passions and pursue righteousness, faith, love, and peace.", "ref": "2 Timothy 2:22" },
+        { "type": "scripture", "text": "God has not given us a spirit of fear, but of power, and of love, and of a sound mind.", "ref": "2 Timothy 1:7" },
+        { "type": "prayer", "text": "Lord, make my love faithful in small, unseen moments like this one.", "ref": "A short prayer" },
+        { "type": "prayer", "text": "God of new beginnings, every minute with you is a fresh start. I take this one.", "ref": "A short prayer" },
+        { "type": "prayer", "text": "Father, I am tired. Let me rest in you instead.", "ref": "A short prayer" },
+        { "type": "prayer", "text": "Jesus, friend of the weary, walk me away from this door.", "ref": "A short prayer" },
+        { "type": "examen", "text": "Who depends on the person you are becoming? Hold their face in your mind for a moment.", "ref": "A moment of reflection" },
+        { "type": "examen", "text": "What feeling came just before this urge: boredom, loneliness, stress? Greet it kindly and give it to God.", "ref": "A moment of reflection" }
+      ]
+    },
+    "catholic": {
+      "free": [
+        { "type": "prayer", "text": "Jesus, I trust in you.", "ref": "Divine Mercy aspiration" },
+        { "type": "prayer", "text": "My Jesus, mercy.", "ref": "Aspiration" },
+        { "type": "prayer", "text": "Mary, my mother, keep me this hour under your mantle.", "ref": "Marian aspiration" },
+        { "type": "prayer", "text": "Sacred Heart of Jesus, I place all my trust in you.", "ref": "Aspiration" },
+        { "type": "prayer", "text": "Lord Jesus Christ, Son of God, have mercy on me.", "ref": "The Jesus Prayer" },
+        { "type": "prayer", "text": "Pray one Hail Mary, slowly. Then decide.", "ref": "A practice" },
+        { "type": "scripture", "text": "My grace is sufficient for you, for my power is made perfect in weakness.", "ref": "2 Corinthians 12:9" },
+        { "type": "scripture", "text": "Create in me a clean heart, O God, and renew a right spirit within me.", "ref": "Psalm 51:10" },
+        { "type": "examen", "text": "Pause. Where has God already been good to you today? Begin there.", "ref": "From the Examen" },
+        { "type": "examen", "text": "Name the desire beneath the urge: rest, comfort, closeness. Ask God for the true thing.", "ref": "From the Examen" },
+        { "type": "examen", "text": "St. Ignatius counsels: make no change in a time of desolation. Wait with God a moment; this will pass.", "ref": "Ignatian wisdom" },
+        { "type": "examen", "text": "You are not your urge. You are the one who made a vow, and grace is near.", "ref": "A moment of reflection" }
+      ],
+      "plus": [
+        { "type": "prayer", "text": "O Mary, conceived without sin, pray for us who have recourse to thee.", "ref": "Miraculous Medal prayer" },
+        { "type": "prayer", "text": "St. Joseph, guardian of purity, stand at my side.", "ref": "Aspiration" },
+        { "type": "prayer", "text": "St. Michael the Archangel, defend us in battle.", "ref": "Aspiration" },
+        { "type": "prayer", "text": "Soul of Christ, sanctify me. Body of Christ, save me.", "ref": "Anima Christi" },
+        { "type": "prayer", "text": "Our Lady, Undoer of Knots, loosen this one.", "ref": "Marian aspiration" },
+        { "type": "prayer", "text": "You have made us for yourself, O Lord, and our heart is restless until it rests in you.", "ref": "St. Augustine, Confessions" },
+        { "type": "scripture", "text": "I am the vine, you are the branches. Without me you can do nothing.", "ref": "John 15:5" },
+        { "type": "scripture", "text": "You formed my inmost being; you knit me together in my mother's womb. I praise you, for I am wonderfully made.", "ref": "Psalm 139:13-14" },
+        { "type": "examen", "text": "Review this hour as if watching it beside Jesus. Where did you feel most alive and closest to him?", "ref": "From the Examen" },
+        { "type": "examen", "text": "Ask for the grace to see yourself as God sees you: beloved, and worth the promise you made.", "ref": "From the Examen" },
+        { "type": "examen", "text": "What would you say to a dear friend standing exactly where you stand? Offer yourself the same mercy.", "ref": "A moment of reflection" },
+        { "type": "examen", "text": "Tonight at your Examen, how do you hope to remember this minute?", "ref": "From the Examen" }
+      ]
+    }
+  }
+}
