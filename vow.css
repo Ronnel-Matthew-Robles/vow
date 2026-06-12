@@ -145,6 +145,96 @@ h1 {
   min-height: 1.2em;
 }
 
+/* Plus themes: same room, different hour. */
+body.theme-dawn {
+  background:
+    radial-gradient(1100px 700px at 50% -10%, rgba(201, 162, 39, 0.16), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(221, 208, 178, 0.5), transparent 65%),
+    var(--parchment-100);
+  color: var(--ink-900);
+}
+
+body.theme-dawn h1 {
+  color: var(--ink-900);
+}
+
+body.theme-dawn .eyebrow {
+  color: var(--gold-600);
+}
+
+body.theme-dawn .vow-quote q {
+  color: var(--gold-600);
+}
+
+body.theme-dawn .content-line {
+  color: var(--ink-700);
+}
+
+body.theme-dawn .streak-line {
+  color: var(--gold-600);
+}
+
+body.theme-dawn :focus-visible {
+  outline-color: var(--gold-600);
+}
+
+body.theme-dawn .btn-keep {
+  background: var(--night-700);
+  color: var(--parchment-50);
+  border-color: var(--night-700);
+}
+
+body.theme-dawn .btn-keep:hover {
+  background: var(--night-600);
+  border-color: var(--night-600);
+}
+
+body.theme-dawn .btn-continue {
+  color: var(--ink-500);
+  border-color: var(--parchment-300);
+}
+
+body.theme-dawn .btn-continue:not([disabled]):hover {
+  color: var(--ink-900);
+  border-color: var(--ink-500);
+}
+
+body.theme-dawn .countdown-note {
+  color: var(--ink-500);
+}
+
+body.theme-dawn #view-kept label {
+  color: var(--ink-700);
+}
+
+body.theme-dawn #view-kept input[type="text"] {
+  background: #fff;
+  border-color: var(--parchment-300);
+  color: var(--ink-900);
+}
+
+body.theme-ember {
+  background:
+    radial-gradient(1100px 700px at 50% -10%, rgba(217, 142, 74, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(94, 50, 38, 0.45), transparent 65%),
+    #221512;
+}
+
+body.theme-ember .eyebrow,
+body.theme-ember .vow-quote q,
+body.theme-ember .streak-line {
+  color: #e2a96b;
+}
+
+body.theme-ember .ornament {
+  color: #c98a4a;
+}
+
+body.theme-ember .btn-keep:hover {
+  background: #e2a96b;
+  border-color: #e2a96b;
+}
+
 /* kept and grace views inherit the same room */
 #view-kept form {
   max-width: 22rem;

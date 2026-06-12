@@ -5,6 +5,7 @@
 import { CONTINUE_DELAY_SECONDS } from './src/config.js';
 import { withDefaults } from './src/lib/storage.js';
 import { streakDays } from './src/lib/streak.js';
+import { evaluateLicense } from './src/lib/license.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -23,6 +24,13 @@ try {
 const state = withDefaults(await chrome.storage.local.get(null));
 const now = Date.now();
 
+// Plus depth from the cached license only; this page never touches the
+// network, and nothing here can affect whether blocking happens.
+const { plusActive } = evaluateLicense(state.license, now);
+if (plusActive && state.settings.theme && state.settings.theme !== 'night') {
+  document.body.classList.add('theme-' + state.settings.theme);
+}
+
 // --- The vow, in their own words. ---------------------------------------
 if (state.vowText) {
   $('vow-text').textContent = state.vowText;
@@ -38,8 +46,11 @@ if (state.vowText) {
 // --- One line of counsel, rotated deterministically. ---------------------
 try {
   const pack = await (await fetch(chrome.runtime.getURL('content/pack.json'))).json();
-  const tradition = pack.en[state.settings.tradition] ? state.settings.tradition : 'general';
-  const pool = pack.en[tradition].free;
+  const wanted = plusActive ? state.settings.tradition : 'general';
+  const tradition = pack.en[wanted] ? wanted : 'general';
+  const pool = plusActive
+    ? [...pack.en[tradition].free, ...pack.en[tradition].plus]
+    : pack.en[tradition].free;
   const turn = (state.streak ? state.streak.keptCount + state.streak.slipCount : 0)
     + Math.floor(now / 86400000);
   const line = pool[turn % pool.length];

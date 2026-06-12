@@ -8,7 +8,7 @@ export const DEFAULTS = {
     delaySeconds: null, // null means "use config default"
     tradition: 'general',
     protectionEnabled: true,
-    theme: 'dawn',
+    theme: 'night',
   },
   pin: null, // { hash, salt }
   pendingDisable: null, // { requestedAt, effectiveAt }
