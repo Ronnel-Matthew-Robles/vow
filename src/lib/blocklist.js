@@ -18,23 +18,29 @@ export function parseBlocklist(text) {
   return out;
 }
 
-// Returns matcher(hostname) -> boolean. A domain entry covers itself and
-// every subdomain: checks the hostname, then each parent by stripping one
-// leading label at a time. O(labels) Set lookups per navigation.
-export function makeMatcher(domains) {
+// Returns finder(hostname) -> matched base domain or null. A domain entry
+// covers itself and every subdomain: checks the hostname, then each parent
+// by stripping one leading label at a time. O(labels) Set lookups.
+export function makeFinder(domains) {
   const set = new Set(domains);
-  return function matches(hostname) {
-    if (!hostname) return false;
+  return function find(hostname) {
+    if (!hostname) return null;
     let host = hostname.toLowerCase();
     if (host.endsWith('.')) host = host.slice(0, -1);
     while (host) {
-      if (set.has(host)) return true;
+      if (set.has(host)) return host;
       const dot = host.indexOf('.');
-      if (dot === -1) return false;
+      if (dot === -1) return null;
       host = host.slice(dot + 1);
     }
-    return false;
+    return null;
   };
+}
+
+// Returns matcher(hostname) -> boolean.
+export function makeMatcher(domains) {
+  const find = makeFinder(domains);
+  return (hostname) => find(hostname) !== null;
 }
 
 // Normalize what a person typed (URL or bare domain) to a blockable
