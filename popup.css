@@ -1,9 +1,11 @@
-/* Popup: a small parchment card. */
+/* Popup: a small lit card. Follows the OS scheme. */
 
 body {
-  width: 320px;
-  background: var(--parchment-50);
-  padding: 1.25rem 1.25rem 1rem;
+  width: 336px;
+  background:
+    radial-gradient(420px 220px at 50% -30%, var(--glow), transparent 70%),
+    var(--surface);
+  padding: 1.3rem 1.3rem 1rem;
 }
 
 .pop {
@@ -11,33 +13,45 @@ body {
 }
 
 .eyebrow {
-  font-family: var(--font-ui);
   font-size: 0.72rem;
-  font-weight: 600;
   letter-spacing: 0.4em;
   text-indent: 0.4em;
-  text-transform: uppercase;
-  color: var(--gold-600);
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.45rem;
 }
 
 .status {
   font-family: var(--font-ui);
-  color: var(--moss-700);
+  color: var(--ok);
   margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.candle {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px 1px currentColor;
+  flex: none;
 }
 
 .status.paused {
-  color: var(--rose-700);
+  color: var(--danger);
+}
+
+.status.paused .candle {
+  box-shadow: none;
 }
 
 .ornament {
-  max-width: 10rem;
+  max-width: 11rem;
   margin: 0.9rem auto;
 }
 
 .streak {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   margin: 0 0 0.25rem;
 }
 
@@ -56,11 +70,11 @@ body {
 }
 
 #add-result.ok {
-  color: var(--moss-700);
+  color: var(--ok);
 }
 
 #add-result.err {
-  color: var(--rose-700);
+  color: var(--danger);
 }
 
 .notice {
@@ -71,7 +85,7 @@ body {
 .pop-foot {
   margin-top: 1rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--parchment-200);
+  border-top: 1px solid var(--line-soft);
   font-family: var(--font-ui);
   font-size: 0.9rem;
 }

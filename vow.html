@@ -7,12 +7,15 @@
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="vow.css">
 </head>
-<body>
+<body class="grained">
+  <div class="halo" aria-hidden="true"></div>
   <main class="chapel">
     <section id="view-vow" class="view arrive" aria-labelledby="headline">
       <p class="eyebrow">Vow</p>
       <h1 id="headline">You made a vow.</h1>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
 
       <blockquote id="vow-quote" class="vow-quote" hidden>
         <p>You said: <q id="vow-text"></q></p>
@@ -22,7 +25,7 @@
         <a href="#" id="write-vow-link">Write your vow</a> so it can meet you here next time.
       </p>
 
-      <figure class="counsel">
+      <figure class="counsel arrive-late">
         <p id="content-line" class="content-line"></p>
         <figcaption id="content-ref" class="content-ref"></figcaption>
       </figure>
@@ -32,7 +35,11 @@
       <div class="choices">
         <button id="keep" class="btn btn-keep" autofocus>Keep my vow</button>
         <button id="continue" class="btn btn-continue" disabled aria-describedby="countdown-note">
-          Continue anyway
+          <svg class="ring" viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="ring-track" cx="16" cy="16" r="13"></circle>
+            <circle id="ring-fill" class="ring-fill" cx="16" cy="16" r="13"></circle>
+          </svg>
+          <span>Continue anyway</span>
         </button>
       </div>
       <p id="countdown-note" class="countdown-note"></p>
@@ -41,8 +48,18 @@
 
     <section id="view-kept" class="view" hidden aria-labelledby="kept-headline">
       <p class="eyebrow">Vow</p>
+      <span class="seal seal-lg" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 56 56" fill="none" stroke="currentColor">
+          <circle cx="28" cy="28" r="26" stroke-width="1" opacity="0.6"></circle>
+          <circle cx="28" cy="28" r="22.5" stroke-width="1" opacity="0.25"></circle>
+          <path d="M18.5 20.5 L26.5 37.5 L37.5 17" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
       <h1 id="kept-headline" tabindex="-1">Well kept.</h1>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p id="kept-streak" class="streak-line"></p>
       <form id="reflection-form">
         <label for="reflection">A line for your journal, if you wish</label>
@@ -57,7 +74,9 @@
     <section id="view-grace" class="view" hidden aria-labelledby="grace-headline">
       <p class="eyebrow">Vow</p>
       <h1 id="grace-headline" tabindex="-1">Grace, not shame.</h1>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p class="streak-line">Begin again when you are ready. Your vow is still yours.</p>
     </section>
   </main>

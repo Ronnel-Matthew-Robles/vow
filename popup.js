@@ -9,14 +9,14 @@ const state = withDefaults(await chrome.storage.local.get(['streak', 'settings']
 const status = await chrome.runtime.sendMessage({ type: 'getStatus' });
 
 // status line
-const statusEl = $('status-line');
+const statusText = $('status-text');
 if (status && status.active === false) {
-  statusEl.textContent = 'Protection is paused.';
-  statusEl.classList.add('paused');
+  statusText.textContent = 'Protection is paused.';
+  $('status-line').classList.add('paused');
 } else if (status && status.pendingDisable) {
-  statusEl.textContent = 'Protection is on; a pause is waiting out its cooldown.';
+  statusText.textContent = 'Protection is on; a pause is waiting out its cooldown.';
 } else {
-  statusEl.textContent = 'Protection is on.';
+  statusText.textContent = 'Protection is on.';
 }
 
 // streak

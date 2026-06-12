@@ -45,7 +45,9 @@ if grep -nE "from ['\"][^'\"]*license" background.js > /dev/null; then
 fi
 
 # 3. remote URLs only in config among source files
-url_hits=$(grep -rn "${SOURCE_GLOBS[@]}" "${EXCLUDES[@]}" -E 'https?://[a-z0-9]' . | grep -v -E '^\./(src/config\.js|tools/)' || true)
+# (www.w3.org appears only as an XML namespace identifier in data: URIs,
+# which the browser never fetches)
+url_hits=$(grep -rn "${SOURCE_GLOBS[@]}" "${EXCLUDES[@]}" -E 'https?://[a-z0-9]' . | grep -v -E '^\./(src/config\.js|tools/)' | grep -v 'http://www\.w3\.org/' || true)
 if [ -n "$url_hits" ]; then
   say_fail "remote URLs outside src/config.js:"
   echo "$url_hits"

@@ -1,5 +1,6 @@
 /* The interstitial: a dark, quiet room. Low glare, no alarm colors,
-   nothing that scolds. The page itself should feel like exhaling. */
+   nothing that scolds. The page itself should feel like exhaling.
+   This page keeps its own night regardless of OS scheme. */
 
 html,
 body {
@@ -8,12 +9,40 @@ body {
 
 body {
   background:
-    radial-gradient(1100px 700px at 50% -10%, rgba(217, 182, 74, 0.07), transparent 60%),
-    radial-gradient(900px 600px at 50% 110%, rgba(58, 53, 104, 0.55), transparent 65%),
+    radial-gradient(1200px 800px at 50% -12%, rgba(217, 182, 74, 0.08), transparent 62%),
+    radial-gradient(1000px 700px at 50% 112%, rgba(58, 53, 104, 0.55), transparent 65%),
     var(--night-900);
   color: var(--parchment-100);
   display: grid;
   place-items: center;
+  overflow-x: hidden;
+}
+
+/* candlelight and two faint rings of sacred geometry, behind everything */
+.halo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side circle at 50% 38%, rgba(217, 182, 74, 0.1), transparent 72%),
+    radial-gradient(circle at 50% 38%, transparent 318px, rgba(217, 182, 74, 0.07) 319px, rgba(217, 182, 74, 0.07) 320px, transparent 321px),
+    radial-gradient(circle at 50% 38%, transparent 398px, rgba(217, 182, 74, 0.045) 399px, rgba(217, 182, 74, 0.045) 400px, transparent 401px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .halo {
+    animation: halo-breathe 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes halo-breathe {
+    from {
+      opacity: 0.75;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 :focus-visible {
@@ -26,37 +55,40 @@ body {
 }
 
 .chapel {
-  width: min(34rem, calc(100vw - 3rem));
+  position: relative;
+  z-index: 1;
+  width: min(36rem, calc(100vw - 3rem));
   padding: 3rem 0 4rem;
   text-align: center;
 }
 
 .eyebrow {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.42em;
-  text-indent: 0.42em;
-  text-transform: uppercase;
   color: var(--gold-400);
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.5rem;
 }
 
 h1 {
-  font-size: clamp(2.1rem, 6vw, 2.9rem);
+  font-size: clamp(2.2rem, 6.5vw, 3.3rem);
   font-weight: 500;
   color: var(--parchment-50);
+  text-shadow: 0 0 48px rgba(217, 182, 74, 0.18);
 }
 
 .ornament {
   color: var(--gold-500);
-  margin: 1.5rem auto 2rem;
-  max-width: 16rem;
+  margin: 1.6rem auto 2.2rem;
+  max-width: 17rem;
+}
+
+.seal {
+  color: var(--gold-400);
+  margin-bottom: 1.25rem;
+  filter: drop-shadow(0 0 18px rgba(217, 182, 74, 0.25));
 }
 
 .vow-quote {
-  margin: 0 0 1.75rem;
-  font-size: 1.25rem;
+  margin: 0 0 1.9rem;
+  font-size: clamp(1.25rem, 3.5vw, 1.45rem);
   line-height: 1.6;
 }
 
@@ -64,15 +96,17 @@ h1 {
   font-style: italic;
   color: var(--gold-300);
   quotes: "\201C" "\201D";
+  text-shadow: 0 0 28px rgba(217, 182, 74, 0.22);
 }
 
 .vow-missing {
   font-size: 1.1rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.9rem;
 }
 
 .vow-missing a {
   color: var(--gold-300);
+  text-decoration-color: var(--gold-500);
 }
 
 .vow-missing a:hover {
@@ -85,85 +119,165 @@ h1 {
 }
 
 .content-line {
-  font-size: 1.05rem;
-  line-height: 1.7;
+  font-size: 1.08rem;
+  line-height: 1.75;
   color: var(--parchment-200);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 .content-ref {
   font-family: var(--font-ui);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-500);
+  color: var(--gold-400);
+  opacity: 0.85;
 }
 
 .streak-line {
   font-size: 1rem;
   color: var(--gold-300);
-  margin-bottom: 2.25rem;
+  margin-bottom: 2.4rem;
 }
 
 .choices {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.9rem;
+  gap: 0.95rem;
 }
 
 .btn-keep {
-  background: var(--parchment-50);
+  background: linear-gradient(180deg, var(--parchment-50), var(--parchment-200));
   color: var(--night-900);
   border-color: var(--parchment-50);
-  min-width: 16rem;
-  font-size: 1.05rem;
+  min-width: 17rem;
+  font-size: 1.08rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 6px 24px rgba(217, 182, 74, 0.18);
 }
 
 .btn-keep:hover {
-  background: var(--gold-300);
+  background: linear-gradient(180deg, #fffdf6, var(--gold-300));
   border-color: var(--gold-300);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 8px 32px rgba(217, 182, 74, 0.3);
 }
 
 .btn-continue {
   background: transparent;
-  color: var(--ink-500);
+  color: var(--lavender-400);
   border-color: var(--night-600);
-  min-width: 16rem;
+  min-width: 17rem;
 }
 
 .btn-continue:not([disabled]):hover {
   color: var(--parchment-200);
-  border-color: var(--ink-500);
+  border-color: var(--lavender-400);
+}
+
+/* the wait, drawn as a draining ring */
+.ring {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.ring-track {
+  stroke: currentColor;
+  opacity: 0.25;
+}
+
+.ring-fill {
+  stroke: var(--gold-400);
+  stroke-linecap: round;
+  stroke-dasharray: 81.68;
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring-fill {
+    transition: stroke-dashoffset 1s linear;
+  }
+}
+
+button:not([disabled]) .ring {
+  display: none;
 }
 
 .countdown-note {
   font-family: var(--font-ui);
   font-size: 0.85rem;
-  color: var(--ink-500);
-  margin-top: 1rem;
+  color: var(--lavender-400);
+  margin-top: 1.1rem;
   min-height: 1.2em;
+}
+
+/* kept and grace views inherit the same room */
+#view-kept form {
+  max-width: 22rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+#view-kept label {
+  color: var(--lavender-300);
+}
+
+#view-kept input[type="text"] {
+  background: var(--night-800);
+  border-color: var(--night-600);
+  color: var(--parchment-50);
+}
+
+#view-kept input[type="text"]:hover {
+  border-color: var(--lavender-400);
+}
+
+#view-kept .choices {
+  margin-top: 1.3rem;
 }
 
 /* Plus themes: same room, different hour. */
 body.theme-dawn {
   background:
-    radial-gradient(1100px 700px at 50% -10%, rgba(201, 162, 39, 0.16), transparent 60%),
-    radial-gradient(900px 600px at 50% 110%, rgba(221, 208, 178, 0.5), transparent 65%),
+    radial-gradient(1200px 800px at 50% -12%, rgba(201, 162, 39, 0.16), transparent 62%),
+    radial-gradient(1000px 700px at 50% 112%, rgba(221, 208, 178, 0.5), transparent 65%),
     var(--parchment-100);
   color: var(--ink-900);
 }
 
-body.theme-dawn h1 {
-  color: var(--ink-900);
+body.theme-dawn .halo {
+  background:
+    radial-gradient(closest-side circle at 50% 38%, rgba(201, 162, 39, 0.12), transparent 72%),
+    radial-gradient(circle at 50% 38%, transparent 318px, rgba(168, 134, 31, 0.1) 319px, rgba(168, 134, 31, 0.1) 320px, transparent 321px),
+    radial-gradient(circle at 50% 38%, transparent 398px, rgba(168, 134, 31, 0.06) 399px, rgba(168, 134, 31, 0.06) 400px, transparent 401px);
 }
 
-body.theme-dawn .eyebrow {
+body.theme-dawn h1 {
+  color: var(--ink-900);
+  text-shadow: none;
+}
+
+body.theme-dawn .eyebrow,
+body.theme-dawn .content-ref {
   color: var(--gold-600);
 }
 
 body.theme-dawn .vow-quote q {
-  color: var(--gold-600);
+  color: var(--gold-700);
+  text-shadow: none;
 }
 
 body.theme-dawn .content-line {
@@ -171,7 +285,7 @@ body.theme-dawn .content-line {
 }
 
 body.theme-dawn .streak-line {
-  color: var(--gold-600);
+  color: var(--gold-700);
 }
 
 body.theme-dawn :focus-visible {
@@ -182,6 +296,7 @@ body.theme-dawn .btn-keep {
   background: var(--night-700);
   color: var(--parchment-50);
   border-color: var(--night-700);
+  box-shadow: var(--shadow-soft);
 }
 
 body.theme-dawn .btn-keep:hover {
@@ -199,8 +314,17 @@ body.theme-dawn .btn-continue:not([disabled]):hover {
   border-color: var(--ink-500);
 }
 
+body.theme-dawn .ring-fill {
+  stroke: var(--gold-600);
+}
+
 body.theme-dawn .countdown-note {
   color: var(--ink-500);
+}
+
+body.theme-dawn .seal {
+  color: var(--gold-600);
+  filter: none;
 }
 
 body.theme-dawn #view-kept label {
@@ -215,43 +339,35 @@ body.theme-dawn #view-kept input[type="text"] {
 
 body.theme-ember {
   background:
-    radial-gradient(1100px 700px at 50% -10%, rgba(217, 142, 74, 0.10), transparent 60%),
-    radial-gradient(900px 600px at 50% 110%, rgba(94, 50, 38, 0.45), transparent 65%),
+    radial-gradient(1200px 800px at 50% -12%, rgba(217, 142, 74, 0.11), transparent 62%),
+    radial-gradient(1000px 700px at 50% 112%, rgba(94, 50, 38, 0.45), transparent 65%),
     #221512;
+}
+
+body.theme-ember .halo {
+  background:
+    radial-gradient(closest-side circle at 50% 38%, rgba(217, 142, 74, 0.12), transparent 72%),
+    radial-gradient(circle at 50% 38%, transparent 318px, rgba(217, 142, 74, 0.08) 319px, rgba(217, 142, 74, 0.08) 320px, transparent 321px),
+    radial-gradient(circle at 50% 38%, transparent 398px, rgba(217, 142, 74, 0.05) 399px, rgba(217, 142, 74, 0.05) 400px, transparent 401px);
 }
 
 body.theme-ember .eyebrow,
 body.theme-ember .vow-quote q,
-body.theme-ember .streak-line {
+body.theme-ember .streak-line,
+body.theme-ember .content-ref {
   color: #e2a96b;
 }
 
-body.theme-ember .ornament {
+body.theme-ember .ornament,
+body.theme-ember .seal {
   color: #c98a4a;
+}
+
+body.theme-ember .ring-fill {
+  stroke: #e2a96b;
 }
 
 body.theme-ember .btn-keep:hover {
   background: #e2a96b;
   border-color: #e2a96b;
-}
-
-/* kept and grace views inherit the same room */
-#view-kept form {
-  max-width: 22rem;
-  margin: 0 auto;
-  text-align: left;
-}
-
-#view-kept label {
-  color: var(--parchment-200);
-}
-
-#view-kept input[type="text"] {
-  background: var(--night-800);
-  border-color: var(--night-600);
-  color: var(--parchment-50);
-}
-
-#view-kept .choices {
-  margin-top: 1.25rem;
 }

@@ -1,4 +1,4 @@
-/* Onboarding: morning light on paper. */
+/* Onboarding: morning light on paper. Follows the OS scheme. */
 
 html,
 body {
@@ -7,8 +7,8 @@ body {
 
 body {
   background:
-    radial-gradient(900px 500px at 50% -5%, rgba(201, 162, 39, 0.10), transparent 60%),
-    var(--parchment-50);
+    radial-gradient(1000px 560px at 50% -8%, var(--glow), transparent 62%),
+    var(--surface);
   display: grid;
   place-items: center;
 }
@@ -19,20 +19,16 @@ body {
   text-align: center;
 }
 
+.seal {
+  margin-bottom: 1rem;
+}
+
 .eyebrow {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.42em;
-  text-indent: 0.42em;
-  text-transform: uppercase;
-  color: var(--gold-600);
   margin-bottom: 2rem;
 }
 
 h1 {
-  font-size: clamp(2rem, 5vw, 2.6rem);
-  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 2.7rem);
 }
 
 .ornament {
@@ -41,7 +37,7 @@ h1 {
 }
 
 .lede {
-  font-size: 1.15rem;
+  font-size: 1.18rem;
   line-height: 1.7;
 }
 
@@ -55,9 +51,19 @@ h1 {
   margin-top: 1rem;
 }
 
+.vow-input {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.vow-input:not(:placeholder-shown) {
+  color: var(--accent-strong);
+}
+
 .step-count {
   font-family: var(--font-ui);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -70,7 +76,7 @@ h1 {
 }
 
 .error {
-  color: var(--rose-700);
+  color: var(--danger);
   margin-top: 0.75rem;
 }
 
@@ -78,4 +84,16 @@ h1 {
   text-align: left;
   margin: 1.5rem auto;
   max-width: 26rem;
+}
+
+.done-vow {
+  margin: 0 0 1.5rem;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.done-vow q {
+  font-style: italic;
+  color: var(--accent-strong);
+  quotes: "\201C" "\201D";
 }

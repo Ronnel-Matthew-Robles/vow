@@ -119,11 +119,14 @@ if (!target) {
   note.hidden = true;
 } else {
   const clamped = Math.min(20, Math.max(10, Number(CONTINUE_DELAY_SECONDS) || 15));
+  const ringFill = $('ring-fill');
+  const RING_C = 81.68; // 2 * pi * r(13)
   let remaining = clamped;
   srNote.textContent = `Continuing becomes possible in ${clamped} seconds.`;
   note.textContent = `You can continue in ${remaining}s. Urges pass; let this one crest.`;
   const timer = setInterval(() => {
     remaining -= 1;
+    ringFill.style.strokeDashoffset = String(RING_C * (1 - remaining / clamped));
     if (remaining > 0) {
       note.textContent = `You can continue in ${remaining}s. Urges pass; let this one crest.`;
       return;

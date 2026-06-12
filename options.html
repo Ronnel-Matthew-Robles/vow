@@ -7,9 +7,17 @@
   <link rel="stylesheet" href="shared.css">
   <link rel="stylesheet" href="options.css">
 </head>
-<body>
+<body class="grained">
   <main class="sheet arrive">
     <header class="sheet-head">
+      <span class="seal" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 56 56" fill="none" stroke="currentColor">
+          <circle cx="28" cy="28" r="26" stroke-width="1" opacity="0.6"></circle>
+          <circle cx="28" cy="28" r="22.5" stroke-width="1" opacity="0.25"></circle>
+          <path d="M18.5 20.5 L26.5 37.5 L37.5 17" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
       <p class="eyebrow">Vow</p>
       <h1>Settings</h1>
       <p class="muted">Everything here lives on this device and nowhere else.</p>
@@ -17,7 +25,9 @@
 
     <section aria-labelledby="h-vow">
       <h2 id="h-vow">Your vow</h2>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <form id="vow-form">
         <label for="vow-text">In your own words</label>
         <textarea id="vow-text" maxlength="280"
@@ -31,7 +41,9 @@
 
     <section aria-labelledby="h-journey">
       <h2 id="h-journey">Your journey</h2>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p id="journey-line">Today can be the first day of your vow.</p>
       <div id="plus-stats" class="stats" hidden></div>
       <h3 class="small-h">Journal</h3>
@@ -46,7 +58,9 @@
 
     <section aria-labelledby="h-sites">
       <h2 id="h-sites">Blocked sites</h2>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p id="list-info" class="small muted"></p>
       <form id="add-site-form">
         <label for="site-input">Add a site of your own</label>
@@ -62,7 +76,9 @@
 
     <section aria-labelledby="h-protection">
       <h2 id="h-protection">Protection</h2>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p id="prot-status"></p>
       <div id="prot-actions" class="row"></div>
       <p class="muted small">
@@ -73,7 +89,9 @@
 
     <section aria-labelledby="h-pin">
       <h2 id="h-pin">PIN</h2>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p class="muted small">
         The PIN slows down turning protection off, removing sites, and
         changing these settings. It is friction you chose for a weak moment,
@@ -107,7 +125,9 @@
 
     <section aria-labelledby="h-plus">
       <h2 id="h-plus">Vow Plus</h2>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p class="keystone">
         Everything that protects you is free, forever. Plus adds depth,
         never protection.
@@ -152,7 +172,9 @@
 
     <section aria-labelledby="h-support">
       <h2 id="h-support">Support</h2>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p class="small">
         Vow asks nothing of you. If it has helped and you want that help to
         travel, <a id="charity-link" href="#" target="_blank" rel="noreferrer">give to charity</a> instead.
@@ -161,7 +183,9 @@
 
     <section aria-labelledby="h-privacy">
       <h2 id="h-privacy">Privacy, honestly</h2>
-      <div class="ornament" role="presentation"><span class="gem"></span></div>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
       <p class="small">
         Nothing about your browsing ever leaves this device. No analytics,
         no telemetry, no accounts, no reports to anyone. Vow makes exactly

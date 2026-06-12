@@ -1,9 +1,9 @@
-/* Options: a long sheet of paper, read top to bottom. */
+/* Options: a long sheet of paper, read top to bottom. Follows the OS scheme. */
 
 body {
   background:
-    radial-gradient(900px 500px at 50% -5%, rgba(201, 162, 39, 0.08), transparent 60%),
-    var(--parchment-50);
+    radial-gradient(1000px 560px at 50% -8%, var(--glow), transparent 62%),
+    var(--surface);
 }
 
 .sheet {
@@ -14,33 +14,28 @@ body {
 
 .sheet-head {
   text-align: center;
-  margin-bottom: 3rem;
+  margin-bottom: 3.25rem;
+}
+
+.sheet-head .seal {
+  margin-bottom: 0.9rem;
 }
 
 .eyebrow {
-  font-family: var(--font-ui);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.42em;
-  text-indent: 0.42em;
-  text-transform: uppercase;
-  color: var(--gold-600);
   margin-bottom: 1rem;
 }
 
 h1 {
-  font-size: 2.2rem;
-  font-weight: 500;
+  font-size: 2.3rem;
   margin-bottom: 0.25rem;
 }
 
 section {
-  margin-bottom: 3rem;
+  margin-bottom: 3.25rem;
 }
 
 h2 {
-  font-size: 1.45rem;
-  font-weight: 500;
+  font-size: 1.5rem;
   margin-bottom: 0;
 }
 
@@ -51,8 +46,12 @@ h2 {
 }
 
 section .ornament {
-  max-width: 9rem;
-  margin: 0.6rem 0 1.1rem;
+  max-width: 10rem;
+  margin: 0.6rem 0 1.2rem;
+}
+
+section .ornament::before {
+  background: currentColor;
 }
 
 .row {
@@ -73,48 +72,51 @@ form label {
 }
 
 select {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  color: var(--ink-900);
-  background: #fff;
-  border: 1px solid var(--parchment-300);
-  border-radius: var(--radius-sm);
-  padding: 0.55rem 0.75rem;
+  width: auto;
   min-width: 14rem;
+  font-size: 1rem;
+  padding: 0.55rem 0.75rem;
 }
 
 .ok {
-  color: var(--moss-700);
+  color: var(--ok);
 }
 
 .error,
 .err {
-  color: var(--rose-700);
+  color: var(--danger);
 }
 
 .keystone {
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   font-style: italic;
 }
 
 .stats {
   display: flex;
-  gap: 1.5rem;
+  gap: 1rem;
   flex-wrap: wrap;
   margin: 0.75rem 0 0.25rem;
 }
 
 .stats .stat {
-  background: var(--parchment-100);
-  border: 1px solid var(--parchment-200);
+  background: var(--surface-soft);
+  border: 1px solid var(--line-soft);
+  border-top: 2px solid var(--accent-soft);
   border-radius: var(--radius-md);
-  padding: 0.7rem 1rem;
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  min-width: 7rem;
 }
 
 .stats .stat strong {
   display: block;
-  font-size: 1.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
   font-weight: 600;
+  color: var(--text);
 }
 
 ul.journal,
@@ -125,13 +127,30 @@ ul.sites {
 }
 
 ul.journal li {
-  border-left: 3px solid var(--parchment-300);
-  padding: 0.4rem 0 0.4rem 0.9rem;
-  margin-bottom: 0.6rem;
+  position: relative;
+  border-left: 1px solid var(--line);
+  padding: 0.4rem 0 0.4rem 1.1rem;
+  margin-bottom: 0.65rem;
 }
 
+ul.journal li::before {
+  content: "";
+  position: absolute;
+  left: -3.5px;
+  top: 0.95rem;
+  width: 6px;
+  height: 6px;
+  background: var(--line);
+  transform: rotate(45deg);
+}
+
+ul.journal li.slip::before,
 ul.journal li.slip {
-  border-left-color: var(--gold-400);
+  border-left-color: var(--accent-soft);
+}
+
+ul.journal li.slip::before {
+  background: var(--accent-soft);
 }
 
 ul.journal .when {
@@ -140,7 +159,7 @@ ul.journal .when {
   font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-500);
+  color: var(--text-faint);
 }
 
 ul.sites li {
@@ -148,8 +167,8 @@ ul.sites li {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid var(--parchment-200);
+  padding: 0.55rem 0.1rem;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 ul.sites .remove {
@@ -157,7 +176,7 @@ ul.sites .remove {
   font-size: 0.85rem;
   background: none;
   border: none;
-  color: var(--rose-700);
+  color: var(--danger);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -165,19 +184,19 @@ ul.sites .remove {
 }
 
 ul.sites .remove:hover {
-  color: var(--ink-900);
+  color: var(--text);
 }
 
 dialog {
-  border: 1px solid var(--parchment-300);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-soft);
-  background: var(--parchment-50);
-  color: var(--ink-900);
+  background: var(--surface);
+  color: var(--text);
   padding: 1.5rem;
   max-width: 20rem;
 }
 
 dialog::backdrop {
-  background: rgba(22, 19, 43, 0.5);
+  background: rgba(22, 19, 43, 0.55);
 }

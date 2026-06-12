@@ -7,7 +7,12 @@ const $ = (id) => document.getElementById(id);
 
 function showStep(id) {
   for (const step of document.querySelectorAll('.step')) step.hidden = step.id !== id;
-  const heading = document.querySelector(`#${id} h1`);
+  const section = document.getElementById(id);
+  // retrigger the arrival; the animation only exists when motion is welcome
+  section.classList.remove('arrive');
+  void section.offsetWidth;
+  section.classList.add('arrive');
+  const heading = section.querySelector('h1');
   if (heading) heading.focus();
 }
 
@@ -49,6 +54,10 @@ $('skip-pin').addEventListener('click', async () => {
 });
 
 async function finishSetup() {
+  const { vowText } = await chrome.storage.local.get('vowText');
+  const quote = document.getElementById('done-vow-text');
+  if (vowText) quote.textContent = vowText;
+  else quote.closest('.done-vow').hidden = true;
   showStep('step-done');
   try {
     const allowed = await chrome.extension.isAllowedIncognitoAccess();
