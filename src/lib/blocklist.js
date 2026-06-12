@@ -1,0 +1,54 @@
+// Pure blocklist logic: parsing the oisd domain list, matching hostnames,
+// and normalizing user-entered sites. Domain matching only; Vow never
+// inspects page text or keywords.
+
+const DOMAIN_RE = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
+
+// Parse oisd "domains (wildcards) without *." syntax: one domain per line,
+// comments start with #. Tolerates *. prefixes and CRLF endings.
+export function parseBlocklist(text) {
+  const out = [];
+  for (const rawLine of text.split('\n')) {
+    let line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    if (line.startsWith('*.')) line = line.slice(2);
+    line = line.toLowerCase();
+    if (DOMAIN_RE.test(line)) out.push(line);
+  }
+  return out;
+}
+
+// Returns matcher(hostname) -> boolean. A domain entry covers itself and
+// every subdomain: checks the hostname, then each parent by stripping one
+// leading label at a time. O(labels) Set lookups per navigation.
+export function makeMatcher(domains) {
+  const set = new Set(domains);
+  return function matches(hostname) {
+    if (!hostname) return false;
+    let host = hostname.toLowerCase();
+    if (host.endsWith('.')) host = host.slice(0, -1);
+    while (host) {
+      if (set.has(host)) return true;
+      const dot = host.indexOf('.');
+      if (dot === -1) return false;
+      host = host.slice(dot + 1);
+    }
+    return false;
+  };
+}
+
+// Normalize what a person typed (URL or bare domain) to a blockable
+// domain. Returns null when it cannot be one.
+export function normalizeUserDomain(input) {
+  const raw = (input || '').trim().toLowerCase();
+  if (!raw) return null;
+  let host;
+  try {
+    host = new URL(raw.includes('://') ? raw : 'https://' + raw).hostname;
+  } catch {
+    return null;
+  }
+  if (host.startsWith('www.')) host = host.slice(4);
+  if (host.endsWith('.')) host = host.slice(0, -1);
+  return DOMAIN_RE.test(host) ? host : null;
+}
