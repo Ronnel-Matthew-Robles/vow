@@ -1,0 +1,99 @@
+/* Onboarding: morning light on paper. Follows the OS scheme. */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1000px 560px at 50% -8%, var(--glow), transparent 62%),
+    var(--surface);
+  display: grid;
+  place-items: center;
+}
+
+.paper {
+  width: min(36rem, calc(100vw - 3rem));
+  padding: 3.5rem 0 4.5rem;
+  text-align: center;
+}
+
+.seal {
+  margin-bottom: 1rem;
+}
+
+.eyebrow {
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.7rem);
+}
+
+.ornament {
+  max-width: 14rem;
+  margin: 1.25rem auto 1.75rem;
+}
+
+.lede {
+  font-size: 1.18rem;
+  line-height: 1.7;
+}
+
+.step form {
+  max-width: 24rem;
+  margin: 1.5rem auto 0;
+  text-align: left;
+}
+
+.step form label {
+  margin-top: 1rem;
+}
+
+.vow-input {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.vow-input:not(:placeholder-shown) {
+  color: var(--accent-strong);
+}
+
+.step-count {
+  font-family: var(--font-ui);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.error {
+  color: var(--danger);
+  margin-top: 0.75rem;
+}
+
+.notice {
+  text-align: left;
+  margin: 1.5rem auto;
+  max-width: 26rem;
+}
+
+.done-vow {
+  margin: 0 0 1.5rem;
+  font-size: 1.3rem;
+  line-height: 1.6;
+}
+
+.done-vow q {
+  font-style: italic;
+  color: var(--accent-strong);
+  quotes: "\201C" "\201D";
+}

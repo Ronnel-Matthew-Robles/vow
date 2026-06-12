@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vow settings</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body class="grained">
+  <main class="sheet arrive">
+    <header class="sheet-head">
+      <span class="seal" aria-hidden="true">
+        <svg width="44" height="44" viewBox="0 0 56 56" fill="none" stroke="currentColor">
+          <circle cx="28" cy="28" r="26" stroke-width="1" opacity="0.6"></circle>
+          <circle cx="28" cy="28" r="22.5" stroke-width="1" opacity="0.25"></circle>
+          <path d="M18.5 20.5 L26.5 37.5 L37.5 17" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+      <p class="eyebrow">Vow</p>
+      <h1>Settings</h1>
+      <p class="muted">Everything here lives on this device and nowhere else.</p>
+    </header>
+
+    <section aria-labelledby="h-vow">
+      <h2 id="h-vow">Your vow</h2>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <form id="vow-form">
+        <label for="vow-text">In your own words</label>
+        <textarea id="vow-text" maxlength="280"
+          placeholder="I want to be present for my family."></textarea>
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Save my vow</button>
+          <p id="vow-saved" class="ok small" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="h-journey">
+      <h2 id="h-journey">Your journey</h2>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p id="journey-line">Today can be the first day of your vow.</p>
+      <div id="plus-stats" class="stats" hidden></div>
+      <h3 class="small-h">Journal</h3>
+      <p id="journal-empty" class="muted small">
+        Reflections you write after a blocked moment will gather here.
+      </p>
+      <ul id="journal-list" class="journal"></ul>
+      <p id="journal-more" class="muted small" hidden>
+        Older entries are kept; Vow Plus shows your full journal and richer stats.
+      </p>
+    </section>
+
+    <section aria-labelledby="h-sites">
+      <h2 id="h-sites">Blocked sites</h2>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p id="list-info" class="small muted"></p>
+      <form id="add-site-form">
+        <label for="site-input">Add a site of your own</label>
+        <div class="row">
+          <input type="text" id="site-input" autocomplete="off"
+                 placeholder="example.com">
+          <button type="submit" class="btn btn-primary">Add</button>
+        </div>
+        <p id="site-msg" class="small" role="status"></p>
+      </form>
+      <ul id="custom-list" class="sites"></ul>
+    </section>
+
+    <section aria-labelledby="h-protection">
+      <h2 id="h-protection">Protection</h2>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p id="prot-status" role="status"></p>
+      <div id="prot-actions" class="row"></div>
+      <p class="muted small">
+        Pausing waits out a cooldown, so a hard minute has time to pass.
+        Coming back is always instant and never needs the PIN.
+      </p>
+    </section>
+
+    <section aria-labelledby="h-pin">
+      <h2 id="h-pin">PIN</h2>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p class="muted small">
+        The PIN slows down turning protection off and removing blocked
+        sites. It is friction you chose for a weak moment, not a lock:
+        Chrome still allows removing any extension from chrome://extensions,
+        and Vow will not pretend otherwise.
+      </p>
+      <form id="pin-set" hidden>
+        <label for="pin-new">New PIN (4 to 8 digits)</label>
+        <input type="password" id="pin-new" inputmode="numeric" autocomplete="off"
+               pattern="[0-9]{4,8}" minlength="4" maxlength="8">
+        <label for="pin-new-confirm">Type it again</label>
+        <input type="password" id="pin-new-confirm" inputmode="numeric" autocomplete="off"
+               pattern="[0-9]{4,8}" minlength="4" maxlength="8">
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Set PIN</button>
+        </div>
+      </form>
+      <form id="pin-change" hidden>
+        <label for="pin-current">Current PIN</label>
+        <input type="password" id="pin-current" inputmode="numeric" autocomplete="off">
+        <label for="pin-change-new">New PIN (4 to 8 digits)</label>
+        <input type="password" id="pin-change-new" inputmode="numeric" autocomplete="off"
+               pattern="[0-9]{4,8}" minlength="4" maxlength="8">
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Change PIN</button>
+          <button type="button" id="pin-remove" class="btn btn-quiet">Remove PIN</button>
+        </div>
+      </form>
+      <p id="pin-msg" class="small" role="status"></p>
+    </section>
+
+    <section aria-labelledby="h-plus">
+      <h2 id="h-plus">Vow Plus</h2>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p class="keystone">
+        Everything that protects you is free, forever. Plus adds depth,
+        never protection.
+      </p>
+      <div id="plus-free-area" hidden>
+        <p class="small muted">
+          Plus adds the Catholic tradition pack, interstitial themes, your
+          full journal, and richer streak stats. No payment can ever unlock
+          a blocked site.
+        </p>
+        <p><a id="checkout-link" href="#" target="_blank" rel="noreferrer">Get Vow Plus</a></p>
+        <form id="license-form">
+          <label for="license-key">License key</label>
+          <div class="row">
+            <input type="text" id="license-key" autocomplete="off"
+                   placeholder="Paste the key from your Polar receipt">
+            <button type="submit" class="btn btn-primary">Activate</button>
+          </div>
+        </form>
+      </div>
+      <div id="plus-active-area" hidden>
+        <p class="ok small" id="plus-status-line">Vow Plus is active. Thank you.</p>
+        <label for="tradition-select">Tradition</label>
+        <select id="tradition-select">
+          <option value="general">General Christian</option>
+          <option value="catholic">Catholic</option>
+        </select>
+        <label for="theme-select">Interstitial theme</label>
+        <select id="theme-select">
+          <option value="night">Night (default)</option>
+          <option value="dawn">Dawn</option>
+          <option value="ember">Ember</option>
+        </select>
+        <div class="row">
+          <button type="button" id="license-deactivate" class="btn btn-quiet">
+            Deactivate license on this device
+          </button>
+        </div>
+      </div>
+      <p id="plus-msg" class="small" role="status"></p>
+    </section>
+
+    <section aria-labelledby="h-support">
+      <h2 id="h-support">Support</h2>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p class="small">
+        Vow asks nothing of you. If it has helped and you want that help to
+        travel, <a id="charity-link" href="#" target="_blank" rel="noreferrer">give to charity</a> instead.
+      </p>
+    </section>
+
+    <section aria-labelledby="h-privacy">
+      <h2 id="h-privacy">Privacy, honestly</h2>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p class="small">
+        Nothing about your browsing ever leaves this device. No analytics,
+        no telemetry, no accounts, no reports to anyone. Vow makes exactly
+        two kinds of network requests:
+      </p>
+      <ul class="small">
+        <li>Fetching the public oisd blocklist, about once a week.</li>
+        <li>Checking a Vow Plus license key with Polar, only if you entered one.</li>
+      </ul>
+      <p class="small">
+        The code is open source, so this promise is checkable:
+        <a id="repo-link" href="#" target="_blank" rel="noreferrer">source code</a>.
+      </p>
+    </section>
+  </main>
+
+  <dialog id="pin-dialog" aria-labelledby="pin-dialog-h">
+    <form method="dialog" id="pin-dialog-form">
+      <h2 id="pin-dialog-h" class="small-h">Enter your PIN</h2>
+      <label for="pin-dialog-input" class="visually-hidden">PIN</label>
+      <input type="password" id="pin-dialog-input" inputmode="numeric" autocomplete="off">
+      <p id="pin-dialog-error" class="error small" role="alert" hidden>
+        That was not it. Take your time.
+      </p>
+      <div class="row">
+        <button type="submit" class="btn btn-primary" value="confirm">Confirm</button>
+        <button type="submit" class="btn btn-quiet" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

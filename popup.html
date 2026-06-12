@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vow</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="grained">
+  <main class="pop">
+    <header class="pop-head">
+      <p class="eyebrow">Vow</p>
+      <p id="status-line" class="status small"><span class="candle" aria-hidden="true"></span><span id="status-text">Protection is on.</span></p>
+    </header>
+
+    <div class="ornament" role="presentation">
+      <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+    </div>
+
+    <p id="streak-line" class="streak">Today can be the first day of your vow.</p>
+    <p id="kept-line" class="muted small" hidden></p>
+
+    <div class="pop-actions">
+      <button id="add-site" class="btn btn-primary">Add this site to my blocked list</button>
+      <p id="add-result" class="small" role="status"></p>
+    </div>
+
+    <div id="incognito-warn" class="notice small" hidden>
+      Incognito windows are an open side door right now.
+      <a href="#" id="fix-incognito">Allow Vow in incognito</a>.
+    </div>
+
+    <footer class="pop-foot">
+      <a href="#" id="open-options">Settings</a>
+    </footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

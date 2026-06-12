@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Vow</title>
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body class="grained">
+  <main class="paper">
+    <section id="step-welcome" class="step arrive" aria-labelledby="welcome-h">
+      <span class="seal seal-lg" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 56 56" fill="none" stroke="currentColor">
+          <circle cx="28" cy="28" r="26" stroke-width="1" opacity="0.6"></circle>
+          <circle cx="28" cy="28" r="22.5" stroke-width="1" opacity="0.25"></circle>
+          <path d="M18.5 20.5 L26.5 37.5 L37.5 17" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+      <p class="eyebrow">Vow</p>
+      <h1 id="welcome-h" tabindex="-1">Keep your word.</h1>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p class="lede">
+        Vow blocks pornography and meets a weak moment with the promise you made.
+        Everything stays on your device: no accounts, no reports, no one watching.
+      </p>
+      <div class="actions">
+        <button id="begin" class="btn btn-primary" autofocus>Begin</button>
+      </div>
+    </section>
+
+    <section id="step-vow" class="step" hidden aria-labelledby="vow-h">
+      <p class="step-count muted small">Step 1 of 2</p>
+      <h1 id="vow-h" tabindex="-1">Make your vow.</h1>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p>
+        Why are you doing this? Write it as a promise to yourself, in your own
+        words. It will meet you at the door of every blocked site.
+      </p>
+      <form id="vow-form">
+        <label for="vow-input">Your vow</label>
+        <textarea id="vow-input" class="vow-input" maxlength="280" required
+          placeholder="I want to be present for my family."></textarea>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Make my vow</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="step-pin" class="step" hidden aria-labelledby="pin-h">
+      <p class="step-count muted small">Step 2 of 2</p>
+      <h1 id="pin-h" tabindex="-1">A little friction, if you want it.</h1>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <p>
+        A PIN adds a pause before protection can be turned off. It is help you
+        chose, not a lock you cannot open. You can set or remove it any time.
+      </p>
+      <form id="pin-form">
+        <label for="pin-input">PIN (4 to 8 digits)</label>
+        <input type="password" id="pin-input" inputmode="numeric" autocomplete="off"
+               pattern="[0-9]{4,8}" minlength="4" maxlength="8">
+        <label for="pin-confirm">Type it again</label>
+        <input type="password" id="pin-confirm" inputmode="numeric" autocomplete="off"
+               pattern="[0-9]{4,8}" minlength="4" maxlength="8">
+        <p id="pin-error" class="error small" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Set my PIN</button>
+          <button type="button" id="skip-pin" class="btn btn-quiet">Skip for now</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="step-done" class="step" hidden aria-labelledby="done-h">
+      <span class="seal seal-lg" aria-hidden="true">
+        <svg width="64" height="64" viewBox="0 0 56 56" fill="none" stroke="currentColor">
+          <circle cx="28" cy="28" r="26" stroke-width="1" opacity="0.6"></circle>
+          <circle cx="28" cy="28" r="22.5" stroke-width="1" opacity="0.25"></circle>
+          <path d="M18.5 20.5 L26.5 37.5 L37.5 17" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </span>
+      <h1 id="done-h" tabindex="-1">Your vow is set.</h1>
+      <div class="ornament" role="presentation">
+        <i class="dot"></i><span class="gem"></span><i class="dot"></i>
+      </div>
+      <blockquote class="done-vow">
+        <p><q id="done-vow-text"></q></p>
+      </blockquote>
+      <p id="done-line">Walk in peace. Vow will be there when it matters.</p>
+      <div id="incognito-note" class="notice" hidden>
+        <p>
+          One honest gap: Chrome keeps extensions out of incognito windows
+          unless you allow them. Without that, incognito is an open side door.
+        </p>
+        <p class="small">
+          On the extension page, turn on <strong>Allow in Incognito</strong>.
+        </p>
+        <div class="actions">
+          <button id="open-ext-settings" class="btn btn-quiet">Open extension settings</button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="finish" class="btn btn-primary">Done</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="onboarding.js"></script>
+</body>
+</html>

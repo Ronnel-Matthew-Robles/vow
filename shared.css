@@ -1,0 +1,396 @@
+/* Vow design system: "an illuminated manuscript in a quiet chapel".
+   Parchment by day, deep indigo night for the interstitial, one gold
+   hairline as the recurring liturgical accent.
+
+   Fonts are local stacks only: loading a web font would be a third
+   network call, and Vow is allowed exactly two.
+
+   Tokens are semantic. Daylight pages (popup, options, onboarding)
+   follow the OS color scheme; the interstitial keeps its own night. */
+
+:root {
+  /* raw palette */
+  --night-900: #16132b;
+  --night-800: #201c3f;
+  --night-700: #2b2750;
+  --night-600: #3a3568;
+
+  --parchment-50: #fbf8f1;
+  --parchment-100: #f6f0e3;
+  --parchment-200: #ece3cd;
+  --parchment-300: #ddd0b2;
+
+  --ink-900: #251f3a;
+  --ink-700: #463d60;
+  --ink-500: #655b82;
+
+  --gold-700: #806613;
+  --gold-600: #a8861f;
+  --gold-500: #c9a227;
+  --gold-400: #d9b64a;
+  --gold-300: #e7cf85;
+
+  --lavender-300: #cdc5e4;
+  --lavender-400: #a99ec7;
+
+  /* semantic, daylight default */
+  --surface: var(--parchment-50);
+  --surface-soft: var(--parchment-100);
+  --surface-field: #ffffff;
+  --text: var(--ink-900);
+  --text-soft: var(--ink-700);
+  --text-faint: var(--ink-500);
+  --line: var(--parchment-300);
+  --line-soft: var(--parchment-200);
+  --accent: var(--gold-600);
+  --accent-strong: var(--gold-700);
+  --accent-soft: var(--gold-500);
+  --ok: #54663f;
+  --danger: #8e4a3e;
+  --btn-bg: var(--night-700);
+  --btn-bg-hover: var(--night-600);
+  --btn-text: var(--parchment-50);
+  --glow: rgba(201, 162, 39, 0.1);
+  --grain-opacity: 0.05;
+
+  /* type */
+  --font-serif: "Iowan Old Style", "Palatino Nova", Palatino, "Book Antiqua",
+    Georgia, "Times New Roman", serif;
+  --font-ui: Seravek, "Gill Sans", "Gill Sans MT", "Trebuchet MS", Verdana,
+    sans-serif;
+
+  /* shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-soft: 0 1px 2px rgba(37, 31, 58, 0.08), 0 4px 16px rgba(37, 31, 58, 0.07);
+  --focus-ring-color: var(--gold-600);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: var(--night-900);
+    --surface-soft: var(--night-800);
+    --surface-field: #1b1735;
+    --text: var(--parchment-100);
+    --text-soft: var(--lavender-300);
+    --text-faint: var(--lavender-400);
+    --line: var(--night-600);
+    --line-soft: #2e2a56;
+    --accent: var(--gold-400);
+    --accent-strong: var(--gold-300);
+    --accent-soft: var(--gold-500);
+    --ok: #a3bd8a;
+    --danger: #dba091;
+    --btn-bg: var(--parchment-100);
+    --btn-bg-hover: var(--gold-300);
+    --btn-text: var(--night-900);
+    --glow: rgba(217, 182, 74, 0.07);
+    --grain-opacity: 0.07;
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 18px rgba(0, 0, 0, 0.25);
+    --focus-ring-color: var(--gold-300);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.55;
+  background: var(--surface);
+  color: var(--text);
+  font-feature-settings: "liga", "kern";
+}
+
+/* a whisper of paper grain over everything; pure data, no requests */
+.grained::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--accent-soft);
+}
+
+a:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* headings receive programmatic focus so screen readers read from the
+   top; they are not interactive, so no ring */
+h1[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: var(--gold-300);
+  color: var(--ink-900);
+}
+
+/* the recurring ornament: hairlines, two attendants, one gem */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 0;
+  margin: 1.25rem 0;
+  color: var(--accent-soft);
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, currentColor);
+  opacity: 0.6;
+}
+
+.ornament::after {
+  background: linear-gradient(to left, transparent, currentColor);
+}
+
+.ornament .gem {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.ornament .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+  flex: none;
+}
+
+/* the seal: Vow's mark, drawn inline */
+.seal {
+  display: inline-flex;
+  color: var(--accent-soft);
+}
+
+.seal svg {
+  display: block;
+}
+
+/* small-caps kicker used as the wordmark line */
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* buttons */
+.btn {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6ch;
+  min-height: 44px;
+  text-decoration: none;
+  transition: none;
+}
+
+.btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border-color: var(--btn-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-soft);
+}
+
+.btn-primary:hover {
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--text-soft);
+  border-color: var(--text-faint);
+}
+
+.btn-quiet:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* form fields */
+label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="url"],
+textarea,
+select {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--text);
+  background: var(--surface-field);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--text-faint);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+  opacity: 1;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+  line-height: 1.6;
+}
+
+/* cards and small text */
+.card {
+  background: var(--surface-soft);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+}
+
+.muted {
+  color: var(--text-faint);
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.notice {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  border-left: 3px solid var(--accent-soft);
+  background: var(--surface-soft);
+  padding: 0.75rem 1rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* motion: one gentle arrival, small lifts, nothing else, none if asked */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: vow-arrive 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  .arrive-late {
+    animation: vow-arrive 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) 0.15s both;
+  }
+
+  @keyframes vow-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .btn {
+    transition: background-color 0.18s ease, border-color 0.18s ease,
+      color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .btn-primary:hover:not([disabled]) {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active:not([disabled]) {
+    transform: translateY(0);
+  }
+}
