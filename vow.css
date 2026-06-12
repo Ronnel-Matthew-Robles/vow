@@ -2,6 +2,14 @@
    nothing that scolds. The page itself should feel like exhaling.
    This page keeps its own night regardless of OS scheme. */
 
+html {
+  color-scheme: dark;
+}
+
+body.theme-dawn {
+  color-scheme: light;
+}
+
 html,
 body {
   height: 100%;

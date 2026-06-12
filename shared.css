@@ -97,6 +97,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  color-scheme: light dark;
 }
 
 body {
@@ -152,6 +153,13 @@ a:hover {
   outline: 2px solid var(--focus-ring-color);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
+}
+
+/* headings receive programmatic focus so screen readers read from the
+   top; they are not interactive, so no ring */
+h1[tabindex="-1"]:focus,
+h1[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 ::selection {
