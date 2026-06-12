@@ -1,0 +1,81 @@
+/* Onboarding: morning light on paper. */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 50% -5%, rgba(201, 162, 39, 0.10), transparent 60%),
+    var(--parchment-50);
+  display: grid;
+  place-items: center;
+}
+
+.paper {
+  width: min(36rem, calc(100vw - 3rem));
+  padding: 3.5rem 0 4.5rem;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 500;
+}
+
+.ornament {
+  max-width: 14rem;
+  margin: 1.25rem auto 1.75rem;
+}
+
+.lede {
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.step form {
+  max-width: 24rem;
+  margin: 1.5rem auto 0;
+  text-align: left;
+}
+
+.step form label {
+  margin-top: 1rem;
+}
+
+.step-count {
+  font-family: var(--font-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.error {
+  color: var(--rose-700);
+  margin-top: 0.75rem;
+}
+
+.notice {
+  text-align: left;
+  margin: 1.5rem auto;
+  max-width: 26rem;
+}
