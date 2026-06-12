@@ -79,7 +79,7 @@
       <div class="ornament" role="presentation">
         <i class="dot"></i><span class="gem"></span><i class="dot"></i>
       </div>
-      <p id="prot-status"></p>
+      <p id="prot-status" role="status"></p>
       <div id="prot-actions" class="row"></div>
       <p class="muted small">
         Pausing waits out a cooldown, so a hard minute has time to pass.
@@ -93,10 +93,10 @@
         <i class="dot"></i><span class="gem"></span><i class="dot"></i>
       </div>
       <p class="muted small">
-        The PIN slows down turning protection off, removing sites, and
-        changing these settings. It is friction you chose for a weak moment,
-        not a lock: Chrome still allows removing any extension from
-        chrome://extensions, and Vow will not pretend otherwise.
+        The PIN slows down turning protection off and removing blocked
+        sites. It is friction you chose for a weak moment, not a lock:
+        Chrome still allows removing any extension from chrome://extensions,
+        and Vow will not pretend otherwise.
       </p>
       <form id="pin-set" hidden>
         <label for="pin-new">New PIN (4 to 8 digits)</label>

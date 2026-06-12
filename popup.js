@@ -1,12 +1,25 @@
 // Popup: streak at a glance, protection status, add-current-site.
 
 import { withDefaults } from './src/lib/storage.js';
-import { streakDays } from './src/lib/streak.js';
+import { dayLine } from './src/lib/streak.js';
+import { ensureFreshLicense } from './src/lib/license.js';
 
 const $ = (id) => document.getElementById(id);
 
-const state = withDefaults(await chrome.storage.local.get(['streak', 'settings']));
-const status = await chrome.runtime.sendMessage({ type: 'getStatus' });
+// A sleeping or restarting service worker must never blank the popup.
+async function send(message) {
+  try {
+    return await chrome.runtime.sendMessage(message);
+  } catch {
+    return null;
+  }
+}
+
+const state = withDefaults(await chrome.storage.local.get(['streak']));
+const status = await send({ type: 'getStatus' });
+
+// keep a Plus license quietly fresh; this never touches blocking
+ensureFreshLicense().catch(() => {});
 
 // status line
 const statusText = $('status-text');
@@ -20,16 +33,12 @@ if (status && status.active === false) {
 }
 
 // streak
-if (state.streak) {
-  const days = streakDays(state.streak, Date.now());
-  $('streak-line').textContent =
-    days === 1 ? 'Day 1 of your vow.' : `Day ${days} of your vow.`;
+$('streak-line').textContent = dayLine(state.streak, Date.now());
+if (state.streak && state.streak.keptCount > 0) {
   const kept = state.streak.keptCount;
-  if (kept > 0) {
-    $('kept-line').textContent =
-      kept === 1 ? '1 kept choice so far.' : `${kept} kept choices so far.`;
-    $('kept-line').hidden = false;
-  }
+  $('kept-line').textContent =
+    kept === 1 ? '1 kept choice so far.' : `${kept} kept choices so far.`;
+  $('kept-line').hidden = false;
 }
 
 // add current site
@@ -42,7 +51,7 @@ $('add-site').addEventListener('click', async () => {
     result.classList.add('err');
     return;
   }
-  const res = await chrome.runtime.sendMessage({ type: 'addCustomSite', input: tab.url });
+  const res = await send({ type: 'addCustomSite', input: tab.url });
   if (res && res.ok) {
     result.textContent = `${res.domain} is now on your list.`;
     result.classList.add('ok');

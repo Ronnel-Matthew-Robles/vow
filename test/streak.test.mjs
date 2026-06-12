@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { newStreak, recordKept, recordSlip, streakDays } from '../src/lib/streak.js';
+import { newStreak, recordKept, recordSlip, streakDays, dayLine } from '../src/lib/streak.js';
 
 const DAY = 86400000;
 
@@ -33,6 +33,13 @@ test('a later shorter run never lowers bestDays', () => {
   s = recordSlip(s, DAY * 12);
   assert.equal(s.bestDays, 10);
   assert.equal(s.slipCount, 2);
+});
+
+test('dayLine never says day zero and handles missing streaks', () => {
+  assert.equal(dayLine(null, 0), 'Today can be the first day of your vow.');
+  assert.equal(dayLine(newStreak(0), 1000), 'Today is the first day of your vow.');
+  assert.equal(dayLine(newStreak(0), DAY + 5), 'Day 1 of your vow.');
+  assert.equal(dayLine(newStreak(0), DAY * 12), 'Day 12 of your vow.');
 });
 
 test('kept choices survive a slip', () => {

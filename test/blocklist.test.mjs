@@ -31,6 +31,14 @@ test('matcher is case-insensitive and ignores trailing dots', () => {
   assert.equal(m('example.com.'), true);
 });
 
+test('keeps bare TLD entries (oisd blocks whole adult TLDs)', () => {
+  assert.deepEqual(parseBlocklist('porn\nxxx\nexample.com'), ['porn', 'xxx', 'example.com']);
+  const m = makeMatcher(parseBlocklist('porn\nxxx'));
+  assert.equal(m('site.porn'), true);
+  assert.equal(m('a.b.site.xxx'), true);
+  assert.equal(m('site.com'), false);
+});
+
 test('finder returns the matched base domain or null', () => {
   const find = makeFinder(['example.com']);
   assert.equal(find('a.b.example.com'), 'example.com');
@@ -46,4 +54,11 @@ test('normalizeUserDomain accepts URLs and bare domains, rejects junk', () => {
   assert.equal(normalizeUserDomain('not a domain'), null);
   assert.equal(normalizeUserDomain('localhost'), null);
   assert.equal(normalizeUserDomain(''), null);
+});
+
+test('normalizeUserDomain accepts IPv4 hosts and punycode domains', () => {
+  assert.equal(normalizeUserDomain('192.168.1.50'), '192.168.1.50');
+  assert.equal(normalizeUserDomain('http://10.0.0.2/path'), '10.0.0.2');
+  assert.equal(normalizeUserDomain('exämple.com'), 'xn--exmple-cua.com');
+  assert.equal(normalizeUserDomain('site.xn--p1ai'), 'site.xn--p1ai');
 });

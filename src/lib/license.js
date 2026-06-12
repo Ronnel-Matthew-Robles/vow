@@ -39,7 +39,11 @@ export async function validateKey(key) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ key, organization_id: POLAR_ORGANIZATION_ID }),
     });
-    if (res.status === 404) return 'invalid';
+    // 4xx means Polar understood and said no (bad key, bad org id);
+    // only transient conditions count as "unreachable".
+    if (res.status === 404 || (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429)) {
+      return 'invalid';
+    }
     if (!res.ok) return null;
     const data = await res.json();
     if (data && data.status === 'granted') return 'valid';

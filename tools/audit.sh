@@ -43,6 +43,11 @@ if grep -nE "from ['\"][^'\"]*license" background.js > /dev/null; then
   say_fail "background.js imports the license layer; the block must never know about money."
   grep -nE "from ['\"][^'\"]*license" background.js
 fi
+# ... and never slurps all of storage, which would carry the license record
+if grep -n 'get(null' background.js > /dev/null; then
+  say_fail "background.js reads all of storage; use an explicit key list so license state stays out."
+  grep -n 'get(null' background.js
+fi
 
 # 3. remote URLs only in config among source files
 # (www.w3.org appears only as an XML namespace identifier in data: URIs,

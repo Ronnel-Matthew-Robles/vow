@@ -4,7 +4,7 @@
 
 import { CONTINUE_DELAY_SECONDS } from './src/config.js';
 import { withDefaults } from './src/lib/storage.js';
-import { streakDays } from './src/lib/streak.js';
+import { dayLine } from './src/lib/streak.js';
 import { evaluateLicense } from './src/lib/license.js';
 
 const $ = (id) => document.getElementById(id);
@@ -21,8 +21,14 @@ try {
   target = null;
 }
 
-const state = withDefaults(await chrome.storage.local.get(null));
+const state = withDefaults(
+  await chrome.storage.local.get(['vowText', 'settings', 'streak', 'license'])
+);
 const now = Date.now();
+
+// Let a screen reader meet the page from the top: the headline first,
+// not a button below the vow. Keep is still the first tab stop.
+document.getElementById('headline').focus();
 
 // Plus depth from the cached license only; this page never touches the
 // network, and nothing here can affect whether blocking happens.
@@ -62,14 +68,7 @@ try {
 }
 
 // --- Streak, framed gently. ----------------------------------------------
-function dayLine(streak) {
-  if (!streak) return 'Today can be the first day of your vow.';
-  const days = streakDays(streak, Date.now());
-  if (days === 0) return 'Today is the first day of your vow.';
-  if (days === 1) return 'Day 1 of your vow.';
-  return `Day ${days} of your vow.`;
-}
-$('streak-line').textContent = dayLine(state.streak);
+$('streak-line').textContent = dayLine(state.streak, now);
 
 // --- Choices. --------------------------------------------------------------
 const keepBtn = $('keep');
@@ -100,7 +99,7 @@ keepBtn.addEventListener('click', async () => {
   keepBtn.disabled = true;
   const res = await chrome.runtime.sendMessage({ type: 'recordChoice', kind: 'kept' });
   const streak = res && res.streak ? res.streak : state.streak;
-  $('kept-streak').textContent = dayLine(streak) + ' Well chosen.';
+  $('kept-streak').textContent = dayLine(streak, Date.now()) + ' Well chosen.';
   showView('view-kept');
 });
 
@@ -146,6 +145,6 @@ if (!target) {
     showView('view-grace');
     setTimeout(() => {
       location.href = target.href;
-    }, 1800);
+    }, 3500);
   });
 }

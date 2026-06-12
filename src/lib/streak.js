@@ -20,6 +20,16 @@ export function recordKept(streak, now) {
   };
 }
 
+// The one sentence every surface uses for the streak. Never says
+// "day zero" and never throws a lost number at anyone.
+export function dayLine(streak, now) {
+  if (!streak) return 'Today can be the first day of your vow.';
+  const days = streakDays(streak, now);
+  if (days === 0) return 'Today is the first day of your vow.';
+  if (days === 1) return 'Day 1 of your vow.';
+  return `Day ${days} of your vow.`;
+}
+
 export function recordSlip(streak, now) {
   return {
     ...streak,

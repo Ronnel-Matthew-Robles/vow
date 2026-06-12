@@ -71,6 +71,11 @@ tool to police another person. Also allow Vow in incognito
 (`chrome://extensions`, Details, Allow in Incognito), or incognito windows
 remain an open side door; Vow reminds you about this during setup.
 
+Two small technical honesties: on a cold browser start a blocked page can
+flash for an instant before the redirect lands (Vow watches both the start
+and the commit of every navigation to keep that window tiny), and the
+extension only sees normal web navigations, never your history or content.
+
 ## Install
 
 - Chrome Web Store: coming soon.

@@ -9,7 +9,18 @@ import { CHARITY_URL, POLAR_CHECKOUT_URL, REPO_URL } from './src/config.js';
 
 const $ = (id) => document.getElementById(id);
 
-let state = withDefaults(await chrome.storage.local.get(null));
+const PAGE_KEYS = ['vowText', 'settings', 'pin', 'customBlocked', 'streak', 'journal', 'license'];
+let state = withDefaults(await chrome.storage.local.get(PAGE_KEYS));
+
+// Settings writes must never carry a stale snapshot: protectionEnabled
+// lives in the same object, and overwriting it from old page state once
+// silently disabled protection. Always read fresh, change one field.
+async function patchSettings(field, value) {
+  const { settings } = withDefaults(await chrome.storage.local.get('settings'));
+  const updated = { ...settings, [field]: value };
+  await chrome.storage.local.set({ settings: updated });
+  state.settings = updated;
+}
 
 // static links
 $('charity-link').href = CHARITY_URL;
@@ -165,7 +176,12 @@ async function renderSites() {
     btn.setAttribute('aria-label', `Remove ${domain} from your blocked list`);
     btn.addEventListener('click', async () => {
       if (!(await requirePin())) return;
-      await chrome.runtime.sendMessage({ type: 'removeCustomSite', domain });
+      const res = await chrome.runtime.sendMessage({ type: 'removeCustomSite', domain });
+      if (res && res.stillOnList) {
+        flash($('site-msg'), `${domain} left your list. The community list still covers it.`);
+      } else {
+        flash($('site-msg'), `${domain} removed.`);
+      }
       renderSites();
     });
     li.append(span, btn);
@@ -194,6 +210,7 @@ async function renderProtection() {
   const status = await chrome.runtime.sendMessage({ type: 'getStatus' });
   const statusEl = $('prot-status');
   const actions = $('prot-actions');
+  const hadFocusInside = actions.contains(document.activeElement);
   actions.innerHTML = '';
   if (protTimer) {
     clearInterval(protTimer);
@@ -212,6 +229,7 @@ async function renderProtection() {
       renderProtection();
     });
     actions.append(resume);
+    if (hadFocusInside) resume.focus();
     return;
   }
 
@@ -236,6 +254,7 @@ async function renderProtection() {
       renderProtection();
     });
     actions.append(cancel);
+    if (hadFocusInside) cancel.focus();
     return;
   }
 
@@ -249,6 +268,7 @@ async function renderProtection() {
     renderProtection();
   });
   actions.append(pause);
+  if (hadFocusInside) pause.focus();
 }
 
 // --- PIN ----------------------------------------------------------------------------
@@ -360,15 +380,9 @@ $('license-deactivate').addEventListener('click', async () => {
   renderPlus();
 });
 
-$('tradition-select').addEventListener('change', async (e) => {
-  state.settings = { ...state.settings, tradition: e.target.value };
-  await chrome.storage.local.set({ settings: state.settings });
-});
+$('tradition-select').addEventListener('change', (e) => patchSettings('tradition', e.target.value));
 
-$('theme-select').addEventListener('change', async (e) => {
-  state.settings = { ...state.settings, theme: e.target.value };
-  await chrome.storage.local.set({ settings: state.settings });
-});
+$('theme-select').addEventListener('change', (e) => patchSettings('theme', e.target.value));
 
 // --- first paint -------------------------------------------------------------------------
 

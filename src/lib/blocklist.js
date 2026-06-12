@@ -2,7 +2,11 @@
 // and normalizing user-entered sites. Domain matching only; Vow never
 // inspects page text or keywords.
 
-const DOMAIN_RE = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/;
+const LABEL = '[a-z0-9](?:[a-z0-9-]*[a-z0-9])?';
+const DOMAIN_RE = new RegExp(`^(?:${LABEL}\\.)+(?:[a-z]{2,}|xn--[a-z0-9-]+)$`);
+// oisd also carries bare TLD entries (porn, xxx, ...) meaning the whole TLD.
+const LIST_ENTRY_RE = new RegExp(`^(?:${LABEL}\\.)*(?:[a-z]{2,}|xn--[a-z0-9-]+)$`);
+const IPV4_RE = /^\d{1,3}(?:\.\d{1,3}){3}$/;
 
 // Parse oisd "domains (wildcards) without *." syntax: one domain per line,
 // comments start with #. Tolerates *. prefixes and CRLF endings.
@@ -13,7 +17,7 @@ export function parseBlocklist(text) {
     if (!line || line.startsWith('#')) continue;
     if (line.startsWith('*.')) line = line.slice(2);
     line = line.toLowerCase();
-    if (DOMAIN_RE.test(line)) out.push(line);
+    if (LIST_ENTRY_RE.test(line)) out.push(line);
   }
   return out;
 }
@@ -44,7 +48,8 @@ export function makeMatcher(domains) {
 }
 
 // Normalize what a person typed (URL or bare domain) to a blockable
-// domain. Returns null when it cannot be one.
+// host: a real domain, a punycoded one, or an IPv4 address. Returns
+// null when it cannot be one. (URL.hostname punycodes unicode input.)
 export function normalizeUserDomain(input) {
   const raw = (input || '').trim().toLowerCase();
   if (!raw) return null;
@@ -56,5 +61,6 @@ export function normalizeUserDomain(input) {
   }
   if (host.startsWith('www.')) host = host.slice(4);
   if (host.endsWith('.')) host = host.slice(0, -1);
+  if (IPV4_RE.test(host)) return host;
   return DOMAIN_RE.test(host) ? host : null;
 }

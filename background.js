@@ -25,12 +25,23 @@ let engine = null;
 let initPromise = null;
 
 function ensureInit() {
-  if (!initPromise) initPromise = init();
+  if (!initPromise) {
+    // a failed init must not be cached forever: clear it so the next
+    // navigation retries instead of leaving protection silently off
+    initPromise = init().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
   return initPromise;
 }
 
+// Only the keys the engine needs. The license record is deliberately
+// not loaded: the blocking engine must never hold payment state.
+const ENGINE_KEYS = ['blocklist', 'customBlocked', 'bypasses', 'settings', 'pendingDisable'];
+
 async function init() {
-  const s = withDefaults(await chrome.storage.local.get(null));
+  const s = withDefaults(await chrome.storage.local.get(ENGINE_KEYS));
   let blocklist = s.blocklist;
   if (!blocklist || !Array.isArray(blocklist.domains) || blocklist.domains.length === 0) {
     const res = await fetch(chrome.runtime.getURL('data/blocklist-snapshot.txt'));
@@ -43,12 +54,10 @@ async function init() {
     listMeta: { updatedAt: blocklist.updatedAt, source: blocklist.source, count: blocklist.domains.length },
     customBlocked: s.customBlocked,
     finder: makeFinder([...blocklist.domains, ...s.customBlocked]),
-    bypassFinder: null,
     bypasses: s.bypasses,
     settings: s.settings,
     pendingDisable: s.pendingDisable,
   };
-  rebuildBypassFinder();
   const alarm = await chrome.alarms.get(ALARM_NAME);
   if (!alarm) {
     chrome.alarms.create(ALARM_NAME, { periodInMinutes: BLOCKLIST_REFRESH_DAYS * 24 * 60 });
@@ -59,10 +68,20 @@ function rebuildFinder() {
   engine.finder = makeFinder([...engine.listDomains, ...engine.customBlocked]);
 }
 
-function rebuildBypassFinder() {
+// Expiry is checked at match time, so a bypass truly ends when its
+// fifteen minutes do, not whenever state happens to be rebuilt.
+function findLiveBypass(hostname) {
+  let host = (hostname || '').toLowerCase();
+  if (host.endsWith('.')) host = host.slice(0, -1);
   const now = Date.now();
-  const live = Object.keys(engine.bypasses).filter((d) => engine.bypasses[d] > now);
-  engine.bypassFinder = makeFinder(live);
+  while (host) {
+    const expiresAt = engine.bypasses[host];
+    if (expiresAt && expiresAt > now) return host;
+    const dot = host.indexOf('.');
+    if (dot === -1) return null;
+    host = host.slice(dot + 1);
+  }
+  return null;
 }
 
 async function pruneBypasses() {
@@ -72,7 +91,6 @@ async function pruneBypasses() {
     if (expiresAt > now) pruned[domain] = expiresAt;
   }
   engine.bypasses = pruned;
-  rebuildBypassFinder();
   await chrome.storage.local.set({ bypasses: pruned });
 }
 
@@ -89,16 +107,16 @@ function protectionActive() {
 
 // --- Navigation interception -------------------------------------------
 
-chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
+async function maybeRedirect(details) {
   if (details.frameId !== 0) return;
-  if (!/^https?:$/.test(new URL(details.url).protocol)) return;
   try {
+    if (!/^https?:$/.test(new URL(details.url).protocol)) return;
     await ensureInit();
     if (!protectionActive()) return;
     const hostname = new URL(details.url).hostname;
     const matched = engine.finder(hostname);
     if (!matched) return;
-    if (engine.bypassFinder(hostname)) return;
+    if (findLiveBypass(hostname)) return;
     const target = encodeURIComponent(details.url);
     await chrome.tabs.update(details.tabId, {
       url: chrome.runtime.getURL('vow.html') + '?target=' + target,
@@ -106,7 +124,13 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
   } catch {
     // A failed update (tab already gone) must never crash the listener.
   }
-});
+}
+
+// onBeforeNavigate catches navigations early; onCommitted is the
+// backstop for server-side redirect chains and cold-start races, where
+// the final URL only becomes visible at commit time.
+chrome.webNavigation.onBeforeNavigate.addListener(maybeRedirect);
+chrome.webNavigation.onCommitted.addListener(maybeRedirect);
 
 // --- Install + alarms ---------------------------------------------------
 
@@ -127,14 +151,14 @@ async function refreshBlocklist() {
   const minGapMs = BLOCKLIST_MIN_REFRESH_HOURS * 3600000;
   const { blocklistFetchedAt } = await chrome.storage.local.get('blocklistFetchedAt');
   if (blocklistFetchedAt && Date.now() - blocklistFetchedAt < minGapMs) return;
-  await chrome.storage.local.set({ blocklistFetchedAt: Date.now() });
   try {
     const res = await fetch(BLOCKLIST_URL, { cache: 'no-cache' });
     if (!res.ok) return;
     const domains = parseBlocklist(await res.text());
     if (domains.length < MIN_PLAUSIBLE_ENTRIES) return;
     const blocklist = { domains, updatedAt: Date.now(), source: 'remote' };
-    await chrome.storage.local.set({ blocklist });
+    // stamped only on success, so a failed week retries at the next alarm
+    await chrome.storage.local.set({ blocklist, blocklistFetchedAt: Date.now() });
     engine.listDomains = domains;
     engine.listMeta = { updatedAt: blocklist.updatedAt, source: 'remote', count: domains.length };
     rebuildFinder();
@@ -172,7 +196,6 @@ const handlers = {
     const matched = engine.finder(hostname) || hostname.toLowerCase();
     await pruneBypasses();
     engine.bypasses[matched] = Date.now() + BYPASS_TTL_MINUTES * 60000;
-    rebuildBypassFinder();
     await chrome.storage.local.set({ bypasses: engine.bypasses });
     return { ok: true };
   },
@@ -217,7 +240,8 @@ const handlers = {
     engine.customBlocked = engine.customBlocked.filter((d) => d !== domain);
     rebuildFinder();
     await chrome.storage.local.set({ customBlocked: engine.customBlocked });
-    return { ok: true };
+    // honesty: the community list may still cover it
+    return { ok: true, stillOnList: !!engine.finder(domain) };
   },
 
   // Pausing waits out a cooldown; canceling a pause is always instant.
@@ -231,9 +255,12 @@ const handlers = {
     return { pendingDisable: engine.pendingDisable };
   },
 
+  // Canceling a pause means "stay protected", even if the cooldown
+  // happened to finish a moment ago.
   async cancelDisable() {
     engine.pendingDisable = null;
-    await chrome.storage.local.set({ pendingDisable: null });
+    engine.settings = { ...engine.settings, protectionEnabled: true };
+    await chrome.storage.local.set({ settings: engine.settings, pendingDisable: null });
     return { ok: true };
   },
 
@@ -267,7 +294,6 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
   if (changes.bypasses) {
     engine.bypasses = changes.bypasses.newValue || {};
-    rebuildBypassFinder();
   }
 });
 
