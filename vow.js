@@ -1,0 +1,137 @@
+// The interstitial. Reads local state, speaks the user's own vow back to
+// them, and makes keeping it the easy choice. Continuing stays possible,
+// just unhurried. No network is touched from this page.
+
+import { CONTINUE_DELAY_SECONDS } from './src/config.js';
+import { withDefaults } from './src/lib/storage.js';
+import { streakDays } from './src/lib/streak.js';
+
+const $ = (id) => document.getElementById(id);
+
+// --- Target validation: only ever continue to a real web page. ----------
+let target = null;
+try {
+  const raw = new URLSearchParams(location.search).get('target');
+  if (raw) {
+    const url = new URL(raw);
+    if (/^https?:$/.test(url.protocol)) target = url;
+  }
+} catch {
+  target = null;
+}
+
+const state = withDefaults(await chrome.storage.local.get(null));
+const now = Date.now();
+
+// --- The vow, in their own words. ---------------------------------------
+if (state.vowText) {
+  $('vow-text').textContent = state.vowText;
+  $('vow-quote').hidden = false;
+} else {
+  $('vow-missing').hidden = false;
+  $('write-vow-link').addEventListener('click', (e) => {
+    e.preventDefault();
+    chrome.runtime.openOptionsPage();
+  });
+}
+
+// --- One line of counsel, rotated deterministically. ---------------------
+try {
+  const pack = await (await fetch(chrome.runtime.getURL('content/pack.json'))).json();
+  const tradition = pack.en[state.settings.tradition] ? state.settings.tradition : 'general';
+  const pool = pack.en[tradition].free;
+  const turn = (state.streak ? state.streak.keptCount + state.streak.slipCount : 0)
+    + Math.floor(now / 86400000);
+  const line = pool[turn % pool.length];
+  $('content-line').textContent = line.text;
+  $('content-ref').textContent = line.ref;
+} catch {
+  $('content-line').textContent = 'Be still for a moment. This urge is a wave; waves pass.';
+  $('content-ref').textContent = '';
+}
+
+// --- Streak, framed gently. ----------------------------------------------
+function dayLine(streak) {
+  if (!streak) return 'Today can be the first day of your vow.';
+  const days = streakDays(streak, Date.now());
+  if (days === 0) return 'Today is the first day of your vow.';
+  if (days === 1) return 'Day 1 of your vow.';
+  return `Day ${days} of your vow.`;
+}
+$('streak-line').textContent = dayLine(state.streak);
+
+// --- Choices. --------------------------------------------------------------
+const keepBtn = $('keep');
+const continueBtn = $('continue');
+const note = $('countdown-note');
+const srNote = $('sr-countdown');
+
+function showView(id) {
+  for (const view of document.querySelectorAll('.view')) view.hidden = view.id !== id;
+  const heading = document.querySelector(`#${id} h1`);
+  if (heading) heading.focus();
+}
+
+async function closeThisTab() {
+  try {
+    const tab = await chrome.tabs.getCurrent();
+    if (tab && tab.id !== undefined) {
+      await chrome.tabs.remove(tab.id);
+      return;
+    }
+  } catch {
+    // fall through
+  }
+  location.href = 'about:blank';
+}
+
+keepBtn.addEventListener('click', async () => {
+  keepBtn.disabled = true;
+  const res = await chrome.runtime.sendMessage({ type: 'recordChoice', kind: 'kept' });
+  const streak = res && res.streak ? res.streak : state.streak;
+  $('kept-streak').textContent = dayLine(streak) + ' Well chosen.';
+  showView('view-kept');
+});
+
+$('reflection-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = $('reflection').value.trim();
+  if (text) {
+    await chrome.runtime.sendMessage({ type: 'addJournal', text, kind: 'kept' });
+  }
+  await closeThisTab();
+});
+
+if (!target) {
+  // Nowhere safe to continue to: offer only the way home.
+  continueBtn.hidden = true;
+  note.hidden = true;
+} else {
+  const clamped = Math.min(20, Math.max(10, Number(CONTINUE_DELAY_SECONDS) || 15));
+  let remaining = clamped;
+  srNote.textContent = `Continuing becomes possible in ${clamped} seconds.`;
+  note.textContent = `You can continue in ${remaining}s. Urges pass; let this one crest.`;
+  const timer = setInterval(() => {
+    remaining -= 1;
+    if (remaining > 0) {
+      note.textContent = `You can continue in ${remaining}s. Urges pass; let this one crest.`;
+      return;
+    }
+    clearInterval(timer);
+    continueBtn.disabled = false;
+    note.textContent = 'You can continue now. The choice is yours.';
+    srNote.textContent = 'You can continue now.';
+  }, 1000);
+
+  continueBtn.addEventListener('click', async () => {
+    if (continueBtn.disabled) return;
+    continueBtn.disabled = true;
+    keepBtn.disabled = true;
+    await chrome.runtime.sendMessage({ type: 'recordChoice', kind: 'slip' });
+    await chrome.runtime.sendMessage({ type: 'addBypass', hostname: target.hostname });
+    showView('view-grace');
+    setTimeout(() => {
+      location.href = target.href;
+    }, 1800);
+  });
+}

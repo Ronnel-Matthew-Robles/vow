@@ -1,0 +1,260 @@
+/* Vow design system: "a quiet chapel at dawn".
+   Parchment for daylight pages, deep indigo night for the interstitial,
+   one gold hairline as the recurring liturgical accent.
+   Fonts are local stacks only: loading a web font would be a third
+   network call, and Vow is allowed exactly two. */
+
+:root {
+  /* palette */
+  --night-900: #16132b;
+  --night-800: #201c3f;
+  --night-700: #2b2750;
+  --night-600: #3a3568;
+
+  --parchment-50: #fbf8f1;
+  --parchment-100: #f6f0e3;
+  --parchment-200: #ece3cd;
+  --parchment-300: #ddd0b2;
+
+  --ink-900: #251f3a;
+  --ink-700: #463d60;
+  --ink-500: #655b82;
+
+  --gold-600: #a8861f;
+  --gold-500: #c9a227;
+  --gold-400: #d9b64a;
+  --gold-300: #e7cf85;
+
+  --rose-700: #8e4a3e;
+  --moss-700: #54663f;
+
+  /* type */
+  --font-serif: "Iowan Old Style", "Palatino Nova", Palatino, "Book Antiqua",
+    Georgia, "Times New Roman", serif;
+  --font-ui: Seravek, "Gill Sans", "Gill Sans MT", "Trebuchet MS", Verdana,
+    sans-serif;
+
+  /* shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-soft: 0 1px 2px rgba(37, 31, 58, 0.08), 0 4px 16px rgba(37, 31, 58, 0.07);
+  --focus-ring: 2px solid var(--gold-600);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.55;
+  background: var(--parchment-50);
+  color: var(--ink-900);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--gold-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--ink-900);
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--gold-300);
+  color: var(--ink-900);
+}
+
+/* the recurring ornament: a hairline with a diamond at its heart */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 0;
+  margin: 1.25rem 0;
+  color: var(--gold-500);
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+.ornament .gem {
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+  flex: none;
+}
+
+/* buttons */
+.btn {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5ch;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--night-700);
+  color: var(--parchment-50);
+  border-color: var(--night-700);
+}
+
+.btn-primary:hover {
+  background: var(--night-600);
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--ink-700);
+  border-color: var(--ink-500);
+}
+
+.btn-quiet:hover {
+  color: var(--ink-900);
+  border-color: var(--ink-900);
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* form fields */
+label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-700);
+  margin-bottom: 0.35rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="url"],
+textarea {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink-900);
+  background: #fff;
+  border: 1px solid var(--parchment-300);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-500);
+  font-style: italic;
+  opacity: 1;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+/* cards and small text */
+.card {
+  background: var(--parchment-100);
+  border: 1px solid var(--parchment-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+}
+
+.muted {
+  color: var(--ink-500);
+}
+
+.small {
+  font-size: 0.9rem;
+}
+
+.notice {
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  border-left: 3px solid var(--gold-500);
+  background: var(--parchment-100);
+  padding: 0.75rem 1rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* motion: one gentle arrival, nothing else, and none if asked */
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: vow-arrive 0.5s ease-out both;
+  }
+
+  @keyframes vow-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

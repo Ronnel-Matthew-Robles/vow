@@ -191,6 +191,16 @@ const handlers = {
     return { streak };
   },
 
+  // A reflection written after the moment has already been recorded.
+  async addJournal({ text, kind }) {
+    const trimmed = (text || '').trim();
+    if (!trimmed) return { ok: false };
+    const { journal } = withDefaults(await chrome.storage.local.get('journal'));
+    journal.push({ at: Date.now(), text: trimmed.slice(0, 280), kind: kind === 'slip' ? 'slip' : 'kept' });
+    await chrome.storage.local.set({ journal });
+    return { ok: true };
+  },
+
   async addCustomSite({ input }) {
     const domain = normalizeUserDomain(input);
     if (!domain) return { ok: false, error: 'invalid' };

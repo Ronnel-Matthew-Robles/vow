@@ -1,0 +1,167 @@
+/* The interstitial: a dark, quiet room. Low glare, no alarm colors,
+   nothing that scolds. The page itself should feel like exhaling. */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(1100px 700px at 50% -10%, rgba(217, 182, 74, 0.07), transparent 60%),
+    radial-gradient(900px 600px at 50% 110%, rgba(58, 53, 104, 0.55), transparent 65%),
+    var(--night-900);
+  color: var(--parchment-100);
+  display: grid;
+  place-items: center;
+}
+
+:focus-visible {
+  outline-color: var(--gold-300);
+}
+
+::selection {
+  background: var(--gold-500);
+  color: var(--night-900);
+}
+
+.chapel {
+  width: min(34rem, calc(100vw - 3rem));
+  padding: 3rem 0 4rem;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+  margin-bottom: 2.25rem;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 6vw, 2.9rem);
+  font-weight: 500;
+  color: var(--parchment-50);
+}
+
+.ornament {
+  color: var(--gold-500);
+  margin: 1.5rem auto 2rem;
+  max-width: 16rem;
+}
+
+.vow-quote {
+  margin: 0 0 1.75rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.vow-quote q {
+  font-style: italic;
+  color: var(--gold-300);
+  quotes: "\201C" "\201D";
+}
+
+.vow-missing {
+  font-size: 1.1rem;
+  margin-bottom: 1.75rem;
+}
+
+.vow-missing a {
+  color: var(--gold-300);
+}
+
+.vow-missing a:hover {
+  color: var(--parchment-50);
+}
+
+.counsel {
+  margin: 0 auto 2rem;
+  max-width: 28rem;
+}
+
+.content-line {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--parchment-200);
+  margin-bottom: 0.4rem;
+}
+
+.content-ref {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.streak-line {
+  font-size: 1rem;
+  color: var(--gold-300);
+  margin-bottom: 2.25rem;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.btn-keep {
+  background: var(--parchment-50);
+  color: var(--night-900);
+  border-color: var(--parchment-50);
+  min-width: 16rem;
+  font-size: 1.05rem;
+}
+
+.btn-keep:hover {
+  background: var(--gold-300);
+  border-color: var(--gold-300);
+}
+
+.btn-continue {
+  background: transparent;
+  color: var(--ink-500);
+  border-color: var(--night-600);
+  min-width: 16rem;
+}
+
+.btn-continue:not([disabled]):hover {
+  color: var(--parchment-200);
+  border-color: var(--ink-500);
+}
+
+.countdown-note {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-500);
+  margin-top: 1rem;
+  min-height: 1.2em;
+}
+
+/* kept and grace views inherit the same room */
+#view-kept form {
+  max-width: 22rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+#view-kept label {
+  color: var(--parchment-200);
+}
+
+#view-kept input[type="text"] {
+  background: var(--night-800);
+  border-color: var(--night-600);
+  color: var(--parchment-50);
+}
+
+#view-kept .choices {
+  margin-top: 1.25rem;
+}
