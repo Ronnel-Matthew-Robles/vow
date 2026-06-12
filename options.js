@@ -5,7 +5,14 @@ import { withDefaults } from './src/lib/storage.js';
 import { hashPin, verifyPin } from './src/lib/pin.js';
 import { streakDays } from './src/lib/streak.js';
 import { evaluateLicense, ensureFreshLicense, activateKey, deactivate } from './src/lib/license.js';
-import { CHARITY_URL, POLAR_CHECKOUT_URL, REPO_URL } from './src/config.js';
+import {
+  CHARITIES,
+  GIVING_URL,
+  FEEDBACK_URL,
+  REVIEW_URL,
+  POLAR_CHECKOUT_URL,
+  REPO_URL,
+} from './src/config.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -23,9 +30,29 @@ async function patchSettings(field, value) {
 }
 
 // static links
-$('charity-link').href = CHARITY_URL;
 $('checkout-link').href = POLAR_CHECKOUT_URL;
 $('repo-link').href = REPO_URL;
+$('giving-link').href = GIVING_URL;
+$('feedback-link').href = FEEDBACK_URL;
+if (!REVIEW_URL.includes('REPLACE_WITH')) {
+  $('rate-link').href = REVIEW_URL;
+  $('rate-row').hidden = false;
+}
+
+// the giving list comes straight from config; funds never touch Vow
+for (const charity of CHARITIES) {
+  const li = document.createElement('li');
+  const a = document.createElement('a');
+  a.href = charity.url;
+  a.target = '_blank';
+  a.rel = 'noreferrer';
+  a.textContent = charity.name;
+  const span = document.createElement('span');
+  span.className = 'charity-line';
+  span.textContent = charity.line;
+  li.append(a, span);
+  $('charity-list').append(li);
+}
 
 // --- PIN gate -------------------------------------------------------------
 

@@ -43,8 +43,13 @@ def dist_to_segment(px, py, ax, ay, bx, by):
     return (dx * dx + dy * dy) ** 0.5
 
 
-def render(size):
-    n = size * SS
+def render(size, pad_ratio=0.0):
+    """pad_ratio: transparent margin per side, as a fraction of size.
+    The Chrome Web Store wants the 128 icon as 96x96 artwork inside
+    16px of transparent padding per side (16/128 = 0.125)."""
+    full = size * SS
+    pad = int(full * pad_ratio)
+    n = full - 2 * pad
     radius = n * 0.22
     # V mark geometry in supersampled space
     left = (n * 0.28, n * 0.34)
@@ -80,7 +85,13 @@ def render(size):
                 row.append((*bg, 255))
         grid.append(row)
 
-    # box downsample
+    # wrap the artwork in transparent padding, then box downsample
+    if pad:
+        blank = (0, 0, 0, 0)
+        padded = [[blank] * full for _ in range(pad)]
+        padded += [[blank] * pad + row + [blank] * (full - pad - n) for row in grid]
+        padded += [[blank] * full for _ in range(full - pad - n)]
+        grid = padded
     out = []
     for y in range(size):
         row = []
@@ -106,7 +117,9 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     for size in SIZES:
         path = os.path.join(out_dir, f'icon{size}.png')
-        write_png(path, size, render(size))
+        # the 128 icon is also the store icon: 96x96 artwork in 16px padding
+        pad = 0.125 if size == 128 else 0.0
+        write_png(path, size, render(size, pad))
         print(f'wrote {path}')
 
 

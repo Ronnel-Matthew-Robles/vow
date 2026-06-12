@@ -124,6 +124,18 @@ organization id) live in `src/config.js`.
   own choice to continue. The strongest commitment device we know of that
   still respects your freedom.
 
+## Giving and feedback
+
+The Support section in the extension links to a small set of charities
+(anti-trafficking, Catholic, general Christian, and secular); the list and
+its reasoning live in [GIVING.md](GIVING.md). Funds never pass through Vow.
+
+Vow has no analytics, so feedback only happens if you offer it:
+[open an issue](https://github.com/Ronnel-Matthew-Robles/vow/issues) with a
+problem or an idea. The full privacy policy is in [PRIVACY.md](PRIVACY.md).
+Maintainer docs: [store submission kit](store/listing.md) and
+[Polar setup guide](docs/polar-setup.md).
+
 ## Credits
 
 - Blocklist by [oisd](https://oisd.nl), maintained by Stephan van Ruth.

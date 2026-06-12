@@ -1,8 +1,9 @@
 // Popup: streak at a glance, protection status, add-current-site.
 
 import { withDefaults } from './src/lib/storage.js';
-import { dayLine } from './src/lib/streak.js';
+import { dayLine, streakDays } from './src/lib/streak.js';
 import { ensureFreshLicense } from './src/lib/license.js';
+import { REVIEW_URL, FEEDBACK_URL, REVIEW_ASK_DAYS, REVIEW_ASK_KEPT } from './src/config.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,7 +16,9 @@ async function send(message) {
   }
 }
 
-const state = withDefaults(await chrome.storage.local.get(['streak']));
+const state = withDefaults(
+  await chrome.storage.local.get(['streak', 'reviewPromptDismissed'])
+);
 const status = await send({ type: 'getStatus' });
 
 // keep a Plus license quietly fresh; this never touches blocking
@@ -60,6 +63,30 @@ $('add-site').addEventListener('click', async () => {
     result.classList.add('err');
   }
 });
+
+// one gentle, dismissible rate ask, only after Vow has visibly helped,
+// and only as links the user chooses to open; nothing is ever sent
+const reviewReady = !REVIEW_URL.includes('REPLACE_WITH');
+if (
+  reviewReady &&
+  !state.reviewPromptDismissed &&
+  state.streak &&
+  (streakDays(state.streak, Date.now()) >= REVIEW_ASK_DAYS ||
+    state.streak.keptCount >= REVIEW_ASK_KEPT)
+) {
+  $('review-link').href = REVIEW_URL;
+  $('suggest-link').href = FEEDBACK_URL;
+  $('review-ask').hidden = false;
+  $('review-dismiss').addEventListener('click', async () => {
+    await chrome.storage.local.set({ reviewPromptDismissed: true });
+    $('review-ask').hidden = true;
+  });
+  for (const id of ['review-link', 'suggest-link']) {
+    $(id).addEventListener('click', () => {
+      chrome.storage.local.set({ reviewPromptDismissed: true });
+    });
+  }
+}
 
 // incognito side door
 try {

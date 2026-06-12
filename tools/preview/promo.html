@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    /* Store promo tiles, rendered at exact pixel sizes by store-shots.sh */
+    * { margin: 0; box-sizing: border-box; }
+    body {
+      width: 440px;
+      height: 280px;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      background:
+        radial-gradient(360px 240px at 50% -20%, rgba(217, 182, 74, 0.14), transparent 65%),
+        radial-gradient(circle at 50% 42%, transparent 118px, rgba(217, 182, 74, 0.08) 119px, rgba(217, 182, 74, 0.08) 120px, transparent 121px),
+        #16132b;
+      color: #f6f0e3;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    body.marquee { width: 1400px; height: 560px; }
+    body.marquee .inner { transform: scale(1.6); }
+    .seal { color: #d9b64a; filter: drop-shadow(0 0 14px rgba(217, 182, 74, 0.3)); }
+    h1 {
+      font-size: 44px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin: 6px 0 4px;
+    }
+    p {
+      font-size: 15px;
+      color: #cdc5e4;
+      font-style: italic;
+    }
+    .rule {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #c9a227, transparent);
+      margin: 8px auto;
+      position: relative;
+    }
+    .rule::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -2.5px;
+      width: 6px;
+      height: 6px;
+      transform: translateX(-50%) rotate(45deg);
+      background: #c9a227;
+    }
+  </style>
+</head>
+<body>
+  <div class="inner">
+    <span class="seal">
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor">
+        <circle cx="28" cy="28" r="26" stroke-width="1" opacity="0.6"></circle>
+        <circle cx="28" cy="28" r="22.5" stroke-width="1" opacity="0.25"></circle>
+        <path d="M18.5 20.5 L26.5 37.5 L37.5 17" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </span>
+    <h1>Vow</h1>
+    <div class="rule"></div>
+    <p>Block porn. Keep your word.</p>
+  </div>
+  <script>
+    if (location.hash === '#marquee') document.body.classList.add('marquee');
+  </script>
+</body>
+</html>

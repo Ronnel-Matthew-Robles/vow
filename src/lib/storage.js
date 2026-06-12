@@ -18,6 +18,7 @@ export const DEFAULTS = {
   streak: null, // created on first choice; { startedAt, keptCount, slipCount, bestDays }
   journal: [], // [{ at, text, kind }]
   license: null, // { key, status, validatedAt }
+  reviewPromptDismissed: false, // the one-time gentle rate ask
 };
 
 // Pure merge of raw storage over defaults. Settings deep-merge one level.

@@ -46,8 +46,9 @@ export async function validateKey(key) {
     }
     if (!res.ok) return null;
     const data = await res.json();
+    // Polar statuses: granted, revoked, disabled
     if (data && data.status === 'granted') return 'valid';
-    if (data && data.status === 'revoked') return 'revoked';
+    if (data && (data.status === 'revoked' || data.status === 'disabled')) return 'revoked';
     return 'invalid';
   } catch {
     return null;

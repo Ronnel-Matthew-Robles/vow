@@ -23,8 +23,30 @@ export const BLOCKLIST_REFRESH_DAYS = 7;
 // Never refetch more often than this, even across browser restarts.
 export const BLOCKLIST_MIN_REFRESH_HOURS = 24;
 
-// Where the Support link points. Funds are never handled by Vow.
-export const CHARITY_URL = 'https://www.crs.org/donate';
+// Where the Support section points. Funds never touch Vow; these are
+// each charity's own donation page. Edit freely; the UI renders this list.
+export const CHARITIES = [
+  {
+    name: 'International Justice Mission',
+    url: 'https://www.ijm.org/donate',
+    line: 'Fights trafficking and exploitation worldwide.',
+  },
+  {
+    name: 'Catholic Relief Services',
+    url: 'https://www.crs.org/donate',
+    line: 'Serves the poorest of the poor in 100+ countries.',
+  },
+  {
+    name: 'Compassion International',
+    url: 'https://www.compassion.com/donate',
+    line: 'Releases children from poverty in Jesus’ name.',
+  },
+  {
+    name: 'charity: water',
+    url: 'https://www.charitywater.org/donate',
+    line: 'Clean water for people who need it.',
+  },
+];
 
 // Polar (merchant of record) for the optional Plus tier.
 export const POLAR_ORGANIZATION_ID = 'REPLACE_WITH_POLAR_ORG_ID';
@@ -37,4 +59,19 @@ export const POLAR_CHECKOUT_URL = 'https://polar.sh/vow';
 export const LICENSE_REVALIDATE_HOURS = 72;
 export const LICENSE_GRACE_DAYS = 14;
 
-export const REPO_URL = 'https://github.com/REPLACE_WITH_OWNER/vow';
+export const REPO_URL = 'https://github.com/Ronnel-Matthew-Robles/vow';
+
+// Feedback and ratings are plain links the user chooses to open.
+// Vow itself sends nothing, tracks nothing, and never will.
+export const FEEDBACK_URL = 'https://github.com/Ronnel-Matthew-Robles/vow/issues/new';
+export const GIVING_URL = 'https://github.com/Ronnel-Matthew-Robles/vow/blob/main/GIVING.md';
+
+// Set after the Chrome Web Store assigns the extension id. The rate
+// prompt stays hidden while the placeholder remains.
+export const REVIEW_URL =
+  'https://chromewebstore.google.com/detail/REPLACE_WITH_EXTENSION_ID/reviews';
+
+// The gentle one-time rate ask appears only after the streak shows Vow
+// has actually helped: this many days kept or choices kept.
+export const REVIEW_ASK_DAYS = 7;
+export const REVIEW_ASK_KEPT = 10;
