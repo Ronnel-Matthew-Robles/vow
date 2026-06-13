@@ -91,6 +91,56 @@
   }
 }
 
+/* Plus themes: a chosen look that overrides the OS scheme on every page.
+   Declared on body so they beat the :root media-query tokens. */
+body.theme-dawn {
+  color-scheme: light;
+  --surface: var(--parchment-50);
+  --surface-soft: var(--parchment-100);
+  --surface-field: #ffffff;
+  --text: var(--ink-900);
+  --text-soft: var(--ink-700);
+  --text-faint: var(--ink-500);
+  --line: var(--parchment-300);
+  --line-soft: var(--parchment-200);
+  --accent: var(--gold-600);
+  --accent-strong: var(--gold-700);
+  --accent-soft: var(--gold-500);
+  --ok: #54663f;
+  --danger: #8e4a3e;
+  --btn-bg: var(--night-700);
+  --btn-bg-hover: var(--night-600);
+  --btn-text: var(--parchment-50);
+  --glow: rgba(201, 162, 39, 0.12);
+  --grain-opacity: 0.05;
+  --shadow-soft: 0 1px 2px rgba(37, 31, 58, 0.08), 0 4px 16px rgba(37, 31, 58, 0.07);
+  --focus-ring-color: var(--gold-600);
+}
+
+body.theme-ember {
+  color-scheme: dark;
+  --surface: #221512;
+  --surface-soft: #2d1c17;
+  --surface-field: #281a15;
+  --text: #f4e8dc;
+  --text-soft: #ddc4ad;
+  --text-faint: #c5a896;
+  --line: #4a3328;
+  --line-soft: #3a2820;
+  --accent: #d99a5b;
+  --accent-strong: #e2a96b;
+  --accent-soft: #c98a4a;
+  --ok: #b5c49a;
+  --danger: #e8a08e;
+  --btn-bg: #f4e8dc;
+  --btn-bg-hover: #e2a96b;
+  --btn-text: #221512;
+  --glow: rgba(217, 142, 74, 0.1);
+  --grain-opacity: 0.07;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 18px rgba(0, 0, 0, 0.28);
+  --focus-ring-color: #e2a96b;
+}
+
 * {
   box-sizing: border-box;
 }

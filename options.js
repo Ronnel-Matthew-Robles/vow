@@ -5,6 +5,7 @@ import { withDefaults } from './src/lib/storage.js';
 import { hashPin, verifyPin } from './src/lib/pin.js';
 import { streakDays } from './src/lib/streak.js';
 import { evaluateLicense, ensureFreshLicense, activateKey, deactivate } from './src/lib/license.js';
+import { applyTheme } from './src/lib/theme.js';
 import {
   CHARITIES,
   GIVING_URL,
@@ -364,6 +365,7 @@ async function renderPlus() {
   const license = await ensureFreshLicense();
   if (license) state.license = license;
   const { plusActive } = evaluateLicense(state.license, Date.now());
+  applyTheme(document.body, state.settings, state.license);
 
   $('plus-free-area').hidden = plusActive;
   $('plus-active-area').hidden = !plusActive;
@@ -371,6 +373,7 @@ async function renderPlus() {
   if (plusActive) {
     $('tradition-select').value = state.settings.tradition;
     $('theme-select').value = state.settings.theme;
+    showTraditionSample(state.settings.tradition);
   } else if (state.license && state.license.status === 'revoked') {
     flash(
       $('plus-msg'),
@@ -407,9 +410,36 @@ $('license-deactivate').addEventListener('click', async () => {
   renderPlus();
 });
 
-$('tradition-select').addEventListener('change', (e) => patchSettings('tradition', e.target.value));
+// A taste of the selected tradition, so the pack is concrete, not a label.
+let packPromise = null;
+async function showTraditionSample(tradition) {
+  try {
+    if (!packPromise) {
+      packPromise = fetch(chrome.runtime.getURL('content/pack.json')).then((r) => r.json());
+    }
+    const pack = await packPromise;
+    const t = pack.en[tradition] ? tradition : 'general';
+    const pool = [...pack.en[t].free, ...pack.en[t].plus];
+    const line = pool[Math.floor(Date.now() / 86400000) % pool.length];
+    const sample = $('tradition-sample');
+    sample.textContent = `“${line.text}” (${line.ref})`;
+    sample.hidden = false;
+  } catch {
+    $('tradition-sample').hidden = true;
+  }
+}
 
-$('theme-select').addEventListener('change', (e) => patchSettings('theme', e.target.value));
+$('tradition-select').addEventListener('change', async (e) => {
+  await patchSettings('tradition', e.target.value);
+  showTraditionSample(e.target.value);
+});
+
+// The theme repaints this page and the popup the moment it is chosen;
+// the interstitial follows on its next visit (or via the preview).
+$('theme-select').addEventListener('change', async (e) => {
+  await patchSettings('theme', e.target.value);
+  applyTheme(document.body, state.settings, state.license);
+});
 
 $('theme-preview').addEventListener('click', () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('vow.html') + '?preview=1' });

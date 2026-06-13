@@ -5,7 +5,7 @@
 import { CONTINUE_DELAY_SECONDS } from './src/config.js';
 import { withDefaults } from './src/lib/storage.js';
 import { dayLine } from './src/lib/streak.js';
-import { evaluateLicense } from './src/lib/license.js';
+import { applyTheme } from './src/lib/theme.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -35,10 +35,7 @@ document.getElementById('headline').focus();
 
 // Plus depth from the cached license only; this page never touches the
 // network, and nothing here can affect whether blocking happens.
-const { plusActive } = evaluateLicense(state.license, now);
-if (plusActive && state.settings.theme && state.settings.theme !== 'night') {
-  document.body.classList.add('theme-' + state.settings.theme);
-}
+const plusActive = applyTheme(document.body, state.settings, state.license, now);
 
 // --- The vow, in their own words. ---------------------------------------
 if (state.vowText) {

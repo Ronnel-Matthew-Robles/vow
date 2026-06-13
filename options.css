@@ -295,6 +295,12 @@ ul.sites .remove:hover {
   width: 100%;
 }
 
+.tradition-sample {
+  font-style: italic;
+  color: var(--accent-strong);
+  margin: 0.5rem 0 0;
+}
+
 /* the giving list */
 ul.charities {
   list-style: none;

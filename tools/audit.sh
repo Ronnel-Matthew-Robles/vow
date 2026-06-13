@@ -20,9 +20,9 @@ SOURCE_GLOBS=(--include='*.js' --include='*.html' --include='*.css' --include='*
 EXCLUDES=(--exclude-dir=data --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=icons)
 
 # 1. fetch call sites
-fetch_hits=$(grep -rn "${SOURCE_GLOBS[@]}" "${EXCLUDES[@]}" 'fetch(' . | grep -v -E '^\./(background\.js|src/lib/license\.js|vow\.js):' || true)
+fetch_hits=$(grep -rn "${SOURCE_GLOBS[@]}" "${EXCLUDES[@]}" 'fetch(' . | grep -v -E '^\./(background\.js|src/lib/license\.js|vow\.js|options\.js):' || true)
 if [ -n "$fetch_hits" ]; then
-  say_fail "fetch() found outside the three allowed files:"
+  say_fail "fetch() found outside the four allowed files:"
   echo "$fetch_hits"
 fi
 
@@ -36,6 +36,11 @@ bad_vow=$(grep -n 'fetch(' vow.js | grep -v 'chrome\.runtime\.getURL' || true)
 if [ -n "$bad_vow" ]; then
   say_fail "vow.js fetch() must be local-only (chrome.runtime.getURL):"
   echo "$bad_vow"
+fi
+bad_options=$(grep -n 'fetch(' options.js | grep -v 'chrome\.runtime\.getURL' || true)
+if [ -n "$bad_options" ]; then
+  say_fail "options.js fetch() must be local-only (chrome.runtime.getURL):"
+  echo "$bad_options"
 fi
 
 # 2. the blocking engine never sees license state (real import statements only)

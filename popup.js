@@ -3,6 +3,7 @@
 import { withDefaults } from './src/lib/storage.js';
 import { dayLine, streakDays } from './src/lib/streak.js';
 import { ensureFreshLicense } from './src/lib/license.js';
+import { applyTheme } from './src/lib/theme.js';
 import { REVIEW_URL, FEEDBACK_URL, REVIEW_ASK_DAYS, REVIEW_ASK_KEPT } from './src/config.js';
 
 const $ = (id) => document.getElementById(id);
@@ -17,12 +18,18 @@ async function send(message) {
 }
 
 const state = withDefaults(
-  await chrome.storage.local.get(['streak', 'reviewPromptDismissed'])
+  await chrome.storage.local.get(['streak', 'reviewPromptDismissed', 'settings', 'license'])
 );
 const status = await send({ type: 'getStatus' });
 
 // keep a Plus license quietly fresh; this never touches blocking
 ensureFreshLicense().catch(() => {});
+
+// owners see their chosen theme here too, and a quiet Plus wordmark
+const plusActive = applyTheme(document.body, state.settings, state.license);
+if (plusActive) {
+  document.querySelector('.eyebrow').textContent = 'Vow Plus';
+}
 
 // status line
 const statusText = $('status-text');
