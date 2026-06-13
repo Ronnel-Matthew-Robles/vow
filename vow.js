@@ -9,6 +9,9 @@ import { evaluateLicense } from './src/lib/license.js';
 
 const $ = (id) => document.getElementById(id);
 
+// Opened from options to show a theme. Looks identical, records nothing.
+const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+
 // --- Target validation: only ever continue to a real web page. ----------
 let target = null;
 try {
@@ -97,6 +100,10 @@ async function closeThisTab() {
 
 keepBtn.addEventListener('click', async () => {
   keepBtn.disabled = true;
+  if (isPreview) {
+    await closeThisTab();
+    return;
+  }
   const res = await chrome.runtime.sendMessage({ type: 'recordChoice', kind: 'kept' });
   const streak = res && res.streak ? res.streak : state.streak;
   $('kept-streak').textContent = dayLine(streak, Date.now()) + ' Well chosen.';
@@ -116,6 +123,10 @@ if (!target) {
   // Nowhere safe to continue to: offer only the way home.
   continueBtn.hidden = true;
   note.hidden = true;
+  if (isPreview) {
+    note.textContent = 'Theme preview. Nothing here is recorded.';
+    note.hidden = false;
+  }
 } else {
   const clamped = Math.min(20, Math.max(10, Number(CONTINUE_DELAY_SECONDS) || 15));
   const ringFill = $('ring-fill');

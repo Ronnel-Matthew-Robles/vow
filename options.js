@@ -411,6 +411,10 @@ $('tradition-select').addEventListener('change', (e) => patchSettings('tradition
 
 $('theme-select').addEventListener('change', (e) => patchSettings('theme', e.target.value));
 
+$('theme-preview').addEventListener('click', () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL('vow.html') + '?preview=1' });
+});
+
 // --- first paint -------------------------------------------------------------------------
 
 renderPinForms();

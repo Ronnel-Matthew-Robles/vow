@@ -192,11 +192,20 @@
           <option value="catholic">Catholic</option>
         </select>
         <label for="theme-select">Interstitial theme</label>
-        <select id="theme-select">
-          <option value="night">Night (default)</option>
-          <option value="dawn">Dawn</option>
-          <option value="ember">Ember</option>
-        </select>
+        <div class="row">
+          <select id="theme-select">
+            <option value="night">Night (default)</option>
+            <option value="dawn">Dawn</option>
+            <option value="ember">Ember</option>
+          </select>
+          <button type="button" id="theme-preview" class="btn btn-quiet">
+            Preview the interstitial
+          </button>
+        </div>
+        <p class="small muted">
+          Themes change the page that meets you at a blocked site; you will
+          see it the next time one is blocked, or right now with the preview.
+        </p>
         <div class="row">
           <button type="button" id="license-deactivate" class="btn btn-quiet">
             Deactivate license on this device
