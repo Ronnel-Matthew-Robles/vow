@@ -49,10 +49,16 @@ export const CHARITIES = [
 ];
 
 // Polar (merchant of record) for the optional Plus tier.
-export const POLAR_ORGANIZATION_ID = 'REPLACE_WITH_POLAR_ORG_ID';
+// Sandbox testing: keys minted in the sandbox dashboard only validate
+// against the sandbox endpoint. Swap the two lines marked below, never
+// ship them. tools/check-license.sh tests a key from the command line.
+export const POLAR_ORGANIZATION_ID = '6becd3af-756a-4ef6-8751-1d9084a24601';
 export const POLAR_VALIDATE_URL =
   'https://api.polar.sh/v1/customer-portal/license-keys/validate';
-export const POLAR_CHECKOUT_URL = 'https://polar.sh/vow';
+// sandbox swap: 'https://sandbox-api.polar.sh/v1/customer-portal/license-keys/validate'
+// (and the sandbox organization id, which differs from production)
+export const POLAR_CHECKOUT_URL =
+  'https://buy.polar.sh/polar_cl_0L0FWWIsYzY1CZSH5EbE1EnH5RA4uBPEyzWC321mVRG';
 
 // Hours between license revalidations, and days a previously valid
 // license keeps working when the network is unavailable.
